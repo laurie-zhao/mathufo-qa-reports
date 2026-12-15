@@ -1,0 +1,470 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数感星球 10.5.5 · 补充测试用例</title><style>
+:root{--ink:#172033;--muted:#697386;--line:#e8edf5;--canvas:#f4f7fb;--blue:#246bfe}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.hero{background:linear-gradient(135deg,#12284f,#1f5bd4 58%,#0d9fb5);color:#fff;padding:42px 20px 32px}.wrap{width:min(1000px,calc(100% - 28px));margin:0 auto}
+h1{margin:6px 0 10px;font-size:clamp(24px,4vw,36px)}.eyebrow{font-size:12px;letter-spacing:.18em;opacity:.75;text-transform:uppercase}.lede{color:rgba(255,255,255,.86);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(31,54,88,.06)}
+h2{margin:0 0 6px;font-size:20px}.meta{color:var(--muted);font-size:12px;margin-bottom:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters input,.filters select{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:13px inherit;background:#fbfdff}
+.case{border-top:1px solid var(--line);padding:13px 0}.case:first-of-type{border-top:0}
+.case h3{margin:0 0 5px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+code{font:12px/1.4 ui-monospace,Menlo,monospace;background:#f2f6fb;padding:2px 6px;border-radius:6px}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:700}.p0{color:#b3312f;background:#fdeceb}.p1{color:#8a5a00;background:#fdf3dd}.p2{color:#5c6878;background:#eef1f5}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}
+.row{display:grid;grid-template-columns:90px 1fr;gap:8px;margin:3px 0}.row b{color:var(--muted);font-weight:600;font-size:12px;padding-top:2px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.row b{padding-top:5px}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Supplemental Cases · 2026-11-25</div><h1>数感星球 10.5.5 · 补充测试用例</h1><p class="lede">针对原 147 条用例的覆盖缺口补充，共 61 条，覆盖账户身份、支付调起、推送、权限、账号安全、网络、兼容性、数据一致性、兑换码 9 个方向。</p></div></header><main class="wrap">
+<div class="card"><h2>账号维度矩阵</h2><p class="meta">同一功能在三种身份下的预期不同，执行时按账号分别记录。</p><table><thead><tr><th>模块</th><th>游客</th><th>非VIP</th><th>VIP</th></tr></thead><tbody>
+<tr><td>启动与登录</td><td>可跳过进入游客</td><td>手机号验证码登录</td><td>手机号验证码登录</td></tr>
+<tr><td>首页与课程浏览</td><td>可浏览</td><td>可浏览</td><td>可浏览</td></tr>
+<tr><td>课程学习（探究/训练/挑战）</td><td>仅体验课/受限</td><td>可学基础内容，VIP 内容进入付费墙</td><td>完整可用</td></tr>
+<tr><td>打卡与奖励</td><td>可打卡，记录本地</td><td>可打卡，正常发奖</td><td>可打卡，正常发奖</td></tr>
+<tr><td>成长 / 勋章</td><td>可见，部分数据受限</td><td>完整</td><td>完整</td></tr>
+<tr><td>学习报告</td><td>仅游客本地记录</td><td>完整</td><td>完整（含订阅报告入口）</td></tr>
+<tr><td>探索页 AI 精练</td><td>受限/引导登录</td><td>按免费额度</td><td>完整</td></tr>
+<tr><td>商城与支付</td><td>可浏览，支付需登录</td><td>可购买</td><td>可购买，已购内容可用</td></tr>
+<tr><td>兑换码</td><td>需登录</td><td>可用</td><td>可用</td></tr>
+<tr><td>家长中心</td><td>仅基础项，敏感操作需登录</td><td>完整</td><td>完整</td></tr>
+</tbody></table></div>
+<div class="card"><div class="filters"><input id="q" placeholder="搜索编号 / 步骤 / 预期…"><select id="d"><option value="">全部功能域</option>
+<option>账户身份</option>
+<option>支付</option>
+<option>推送</option>
+<option>权限矩阵</option>
+<option>账号安全</option>
+<option>网络</option>
+<option>兼容性</option>
+<option>数据一致性</option>
+<option>兑换码</option>
+</select><select id="p"><option value="">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select></div><div id="list">
+<h2>账户身份</h2><div class="meta">10 条</div>
+<article class="case" data-pri="P0" data-dom="账户身份" data-text="idn-01 全新安装，未登录 1. 首次启动；2. 在欢迎页选择跳过登录 以游客身份进入首页；可浏览、可体验内容；顶部显示游客昵称；隐私协议已同意 游客态">
+<h3><code>IDN-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>全新安装，未登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 首次启动；2. 在欢迎页选择跳过登录</div></div>
+<div class="row"><b>预期结果</b><div>以游客身份进入首页；可浏览、可体验内容；顶部显示游客昵称；隐私协议已同意</div></div>
+<div class="row"><b>数据/备注</b><div>游客态</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="账户身份" data-text="idn-02 游客已完成一段体验课/记录学习 1. 杀进程重开；2. 查看学习进度与报告 按产品定义保留本地记录；若提示「登录后保存」需明确；不出现数据错乱 记录重开前后进度">
+<h3><code>IDN-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>游客已完成一段体验课/记录学习</div></div>
+<div class="row"><b>测试步骤</b><div>1. 杀进程重开；2. 查看学习进度与报告</div></div>
+<div class="row"><b>预期结果</b><div>按产品定义保留本地记录；若提示「登录后保存」需明确；不出现数据错乱</div></div>
+<div class="row"><b>数据/备注</b><div>记录重开前后进度</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账户身份" data-text="idn-03 游客已有学习进度 1. 从家长中心登录手机号账号；2. 对比登录前后进度 按合并/覆盖规则处理并有明确提示；不丢失也不重复计数 记录两套数据">
+<h3><code>IDN-03</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>游客已有学习进度</div></div>
+<div class="row"><b>测试步骤</b><div>1. 从家长中心登录手机号账号；2. 对比登录前后进度</div></div>
+<div class="row"><b>预期结果</b><div>按合并/覆盖规则处理并有明确提示；不丢失也不重复计数</div></div>
+<div class="row"><b>数据/备注</b><div>记录两套数据</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="账户身份" data-text="idn-04 非vip账号已登录 1. 点击 vip 课程/专区；2. 点击可试看内容 未授权内容进入付费引导；试看范围与限制符合配置；不报错 105****0086">
+<h3><code>IDN-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>非VIP账号已登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 点击 VIP 课程/专区；2. 点击可试看内容</div></div>
+<div class="row"><b>预期结果</b><div>未授权内容进入付费引导；试看范围与限制符合配置；不报错</div></div>
+<div class="row"><b>数据/备注</b><div>105****0086</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账户身份" data-text="idn-05 非vip账号 1. 使用每日免费课程/ai精练；2. 用尽后再进入 展示剩余次数与限制提示；用尽后引导开通 vip；不出现可无限使用 记录免费额度口径">
+<h3><code>IDN-05</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>非VIP账号</div></div>
+<div class="row"><b>测试步骤</b><div>1. 使用每日免费课程/AI精练；2. 用尽后再进入</div></div>
+<div class="row"><b>预期结果</b><div>展示剩余次数与限制提示；用尽后引导开通 VIP；不出现可无限使用</div></div>
+<div class="row"><b>数据/备注</b><div>记录免费额度口径</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="账户身份" data-text="idn-06 非vip账号已完成购买 1. 购买 vip；2. 返回课程与家长中心 权益立即生效无需重启；vip 标识、到期时间正确 沙盒支付">
+<h3><code>IDN-06</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>非VIP账号已完成购买</div></div>
+<div class="row"><b>测试步骤</b><div>1. 购买 VIP；2. 返回课程与家长中心</div></div>
+<div class="row"><b>预期结果</b><div>权益立即生效无需重启；VIP 标识、到期时间正确</div></div>
+<div class="row"><b>数据/备注</b><div>沙盒支付</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账户身份" data-text="idn-07 vip 已到期账号 1. 到期后启动；2. 进入课程/报告/已下载内容 按规则回收权益；有到期提示；已下载内容处理符合定义 需后台改到期时间">
+<h3><code>IDN-07</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>VIP 已到期账号</div></div>
+<div class="row"><b>测试步骤</b><div>1. 到期后启动；2. 进入课程/报告/已下载内容</div></div>
+<div class="row"><b>预期结果</b><div>按规则回收权益；有到期提示；已下载内容处理符合定义</div></div>
+<div class="row"><b>数据/备注</b><div>需后台改到期时间</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账户身份" data-text="idn-08 同一设备 1. 游客→账号a→退出→游客；2. 再登录账号b 各身份数据隔离；切换后状态正确；无串号 账号a/b">
+<h3><code>IDN-08</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>同一设备</div></div>
+<div class="row"><b>测试步骤</b><div>1. 游客→账号A→退出→游客；2. 再登录账号B</div></div>
+<div class="row"><b>预期结果</b><div>各身份数据隔离；切换后状态正确；无串号</div></div>
+<div class="row"><b>数据/备注</b><div>账号A/B</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账户身份" data-text="idn-09 非vip账号 1. 打开打卡、报告、成长、家长设置 基础功能可用；仅 vip 专属内容受限；文案一致 105****0086">
+<h3><code>IDN-09</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>非VIP账号</div></div>
+<div class="row"><b>测试步骤</b><div>1. 打开打卡、报告、成长、家长设置</div></div>
+<div class="row"><b>预期结果</b><div>基础功能可用；仅 VIP 专属内容受限；文案一致</div></div>
+<div class="row"><b>数据/备注</b><div>105****0086</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="账户身份" data-text="idn-10 游客身份 1. 进入家长中心敏感操作（注销/支付/绑定） 引导登录；不直接执行敏感操作；无崩溃 游客态">
+<h3><code>IDN-10</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>游客身份</div></div>
+<div class="row"><b>测试步骤</b><div>1. 进入家长中心敏感操作（注销/支付/绑定）</div></div>
+<div class="row"><b>预期结果</b><div>引导登录；不直接执行敏感操作；无崩溃</div></div>
+<div class="row"><b>数据/备注</b><div>游客态</div></div>
+</article>
+<h2>支付</h2><div class="meta">7 条</div>
+<article class="case" data-pri="P0" data-dom="支付" data-text="pay-01 已登录，vip 未开通 1. 进入 vip 页；2. 选择套餐；3. 点击立即支付 能正常拉起支付收银台（ios 沙盒 / android 微信或支付宝沙盒）；金额、商品名、账号正确；不白屏不报错 只验证调起，不校验扣款结果">
+<h3><code>PAY-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>已登录，VIP 未开通</div></div>
+<div class="row"><b>测试步骤</b><div>1. 进入 VIP 页；2. 选择套餐；3. 点击立即支付</div></div>
+<div class="row"><b>预期结果</b><div>能正常拉起支付收银台（iOS 沙盒 / Android 微信或支付宝沙盒）；金额、商品名、账号正确；不白屏不报错</div></div>
+<div class="row"><b>数据/备注</b><div>只验证调起，不校验扣款结果</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="支付" data-text="pay-02 已登录 1. 分别从 vip 页、课程付费墙、商城入口点击购买 三个入口都能拉起同一套收银台；金额与商品参数一致；无入口失效 记录各入口截图">
+<h3><code>PAY-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>已登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 分别从 VIP 页、课程付费墙、商城入口点击购买</div></div>
+<div class="row"><b>预期结果</b><div>三个入口都能拉起同一套收银台；金额与商品参数一致；无入口失效</div></div>
+<div class="row"><b>数据/备注</b><div>记录各入口截图</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="支付" data-text="pay-03 已拉起收银台 1. 检查收银台页面元素 金额、币种、商品名称、协议/客服、返回按钮、加载态显示正确；无错位、无遮挡 ios/android 各一次">
+<h3><code>PAY-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>已拉起收银台</div></div>
+<div class="row"><b>测试步骤</b><div>1. 检查收银台页面元素</div></div>
+<div class="row"><b>预期结果</b><div>金额、币种、商品名称、协议/客服、返回按钮、加载态显示正确；无错位、无遮挡</div></div>
+<div class="row"><b>数据/备注</b><div>iOS/Android 各一次</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="支付" data-text="pay-04 已拉起收银台 1. 点击取消/返回；2. 回到原页面再次点击支付 正确回跳原页面；无残留 loading；可再次正常拉起收银台 取消路径">
+<h3><code>PAY-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>已拉起收银台</div></div>
+<div class="row"><b>测试步骤</b><div>1. 点击取消/返回；2. 回到原页面再次点击支付</div></div>
+<div class="row"><b>预期结果</b><div>正确回跳原页面；无残留 loading；可再次正常拉起收银台</div></div>
+<div class="row"><b>数据/备注</b><div>取消路径</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="支付" data-text="pay-05 沙盒完成支付 1. 支付成功后观察页面跳转 跳转到结果页或返回原页面；跳转目标与埋点正确；无白屏/重复页 只验证跳转与 ui，不校验到账">
+<h3><code>PAY-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>沙盒完成支付</div></div>
+<div class="row"><b>测试步骤</b><div>1. 支付成功后观察页面跳转</div></div>
+<div class="row"><b>预期结果</b><div>跳转到结果页或返回原页面；跳转目标与埋点正确；无白屏/重复页</div></div>
+<div class="row"><b>数据/备注</b><div>只验证跳转与 UI，不校验到账</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="支付" data-text="pay-06 支付失败或超时 1. 使用失败卡或断网支付；2. 观察提示与返回 明确失败/超时提示；可返回并重试；界面不卡死 沙盒失败卡">
+<h3><code>PAY-06</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>支付失败或超时</div></div>
+<div class="row"><b>测试步骤</b><div>1. 使用失败卡或断网支付；2. 观察提示与返回</div></div>
+<div class="row"><b>预期结果</b><div>明确失败/超时提示；可返回并重试；界面不卡死</div></div>
+<div class="row"><b>数据/备注</b><div>沙盒失败卡</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="支付" data-text="pay-07 已拉起收银台 1. 快速连续点击支付按钮 5 次 只拉起一次收银台；按钮有防抖；不叠加多层支付页 ui 层防重复调起">
+<h3><code>PAY-07</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>已拉起收银台</div></div>
+<div class="row"><b>测试步骤</b><div>1. 快速连续点击支付按钮 5 次</div></div>
+<div class="row"><b>预期结果</b><div>只拉起一次收银台；按钮有防抖；不叠加多层支付页</div></div>
+<div class="row"><b>数据/备注</b><div>UI 层防重复调起</div></div>
+</article>
+<h2>推送</h2><div class="meta">7 条</div>
+<article class="case" data-pri="P0" data-dom="推送" data-text="push-01 已允许通知权限，设备在线 1. 服务端下发运营推送；2. 观察通知栏与点击 通知到达，标题/正文正确；点击进入指定页面 需推送后台与设备 token">
+<h3><code>PUSH-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>已允许通知权限，设备在线</div></div>
+<div class="row"><b>测试步骤</b><div>1. 服务端下发运营推送；2. 观察通知栏与点击</div></div>
+<div class="row"><b>预期结果</b><div>通知到达，标题/正文正确；点击进入指定页面</div></div>
+<div class="row"><b>数据/备注</b><div>需推送后台与设备 token</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="推送" data-text="push-02 系统通知权限被拒绝 1. 下发同类推送；2. 打开 app 查看站内消息 无系统通知；站内消息/红点仍可触达；不崩溃 权限拒绝状态">
+<h3><code>PUSH-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>系统通知权限被拒绝</div></div>
+<div class="row"><b>测试步骤</b><div>1. 下发同类推送；2. 打开 App 查看站内消息</div></div>
+<div class="row"><b>预期结果</b><div>无系统通知；站内消息/红点仍可触达；不崩溃</div></div>
+<div class="row"><b>数据/备注</b><div>权限拒绝状态</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="推送" data-text="push-03 app 进程已杀 1. 点击通知栏推送；2. 观察冷启动落地页 冷启动后进入指定页面，登录态保持；无白屏 记录推送 deeplink">
+<h3><code>PUSH-03</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>App 进程已杀</div></div>
+<div class="row"><b>测试步骤</b><div>1. 点击通知栏推送；2. 观察冷启动落地页</div></div>
+<div class="row"><b>预期结果</b><div>冷启动后进入指定页面，登录态保持；无白屏</div></div>
+<div class="row"><b>数据/备注</b><div>记录推送 deeplink</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="推送" data-text="push-04 app 在后台 1. 点击推送；2. 观察热启动跳转 前台恢复并跳转目标页；返回栈正确 ">
+<h3><code>PUSH-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>App 在后台</div></div>
+<div class="row"><b>测试步骤</b><div>1. 点击推送；2. 观察热启动跳转</div></div>
+<div class="row"><b>预期结果</b><div>前台恢复并跳转目标页；返回栈正确</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="推送" data-text="push-05 已配置免打扰时段 1. 在 22:00-08:00 下发推送 不展示通知；时段外正常展示 需服务端时段配置">
+<h3><code>PUSH-05</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>已配置免打扰时段</div></div>
+<div class="row"><b>测试步骤</b><div>1. 在 22:00-08:00 下发推送</div></div>
+<div class="row"><b>预期结果</b><div>不展示通知；时段外正常展示</div></div>
+<div class="row"><b>数据/备注</b><div>需服务端时段配置</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="推送" data-text="push-06 同一账号两台设备登录 1. 分别下发推送；2. 观察两台设备 按产品规则仅主设备接收或双端接收，行为一致且有说明 记录设备 a/b">
+<h3><code>PUSH-06</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>同一账号两台设备登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 分别下发推送；2. 观察两台设备</div></div>
+<div class="row"><b>预期结果</b><div>按产品规则仅主设备接收或双端接收，行为一致且有说明</div></div>
+<div class="row"><b>数据/备注</b><div>记录设备 A/B</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="推送" data-text="push-07 短时间多次下发 1. 1 分钟内下发 5 条同类消息 按频控合并/去重；不刷屏；关键消息不被吞 核对客户端与后台策略">
+<h3><code>PUSH-07</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>短时间多次下发</div></div>
+<div class="row"><b>测试步骤</b><div>1. 1 分钟内下发 5 条同类消息</div></div>
+<div class="row"><b>预期结果</b><div>按频控合并/去重；不刷屏；关键消息不被吞</div></div>
+<div class="row"><b>数据/备注</b><div>核对客户端与后台策略</div></div>
+</article>
+<h2>权限矩阵</h2><div class="meta">6 条</div>
+<article class="case" data-pri="P0" data-dom="权限矩阵" data-text="perm-01 首次安装未授权相机 1. 进入需要拍照的入口；2. 选择允许 系统弹窗文案正确；允许后功能可用 真机">
+<h3><code>PERM-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>首次安装未授权相机</div></div>
+<div class="row"><b>测试步骤</b><div>1. 进入需要拍照的入口；2. 选择允许</div></div>
+<div class="row"><b>预期结果</b><div>系统弹窗文案正确；允许后功能可用</div></div>
+<div class="row"><b>数据/备注</b><div>真机</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="权限矩阵" data-text="perm-02 相机权限已拒绝 1. 再次进入拍照入口 不崩溃；提示去设置开启；提供跳转设置入口 ">
+<h3><code>PERM-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>相机权限已拒绝</div></div>
+<div class="row"><b>测试步骤</b><div>1. 再次进入拍照入口</div></div>
+<div class="row"><b>预期结果</b><div>不崩溃；提示去设置开启；提供跳转设置入口</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="权限矩阵" data-text="perm-03 开口讲算理需麦克风 1. 允许麦克风完成一次录音；2. 拒绝后重试 允许时录音/识别正常；拒绝时降级为手动输入或明确提示 真机，安静环境">
+<h3><code>PERM-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>开口讲算理需麦克风</div></div>
+<div class="row"><b>测试步骤</b><div>1. 允许麦克风完成一次录音；2. 拒绝后重试</div></div>
+<div class="row"><b>预期结果</b><div>允许时录音/识别正常；拒绝时降级为手动输入或明确提示</div></div>
+<div class="row"><b>数据/备注</b><div>真机，安静环境</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="权限矩阵" data-text="perm-04 修改头像需相册 1. 允许相册选择图片；2. 拒绝后重试 允许可上传；拒绝有提示且不卡死 ">
+<h3><code>PERM-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>修改头像需相册</div></div>
+<div class="row"><b>测试步骤</b><div>1. 允许相册选择图片；2. 拒绝后重试</div></div>
+<div class="row"><b>预期结果</b><div>允许可上传；拒绝有提示且不卡死</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="权限矩阵" data-text="perm-05 通知权限曾允许后关闭 1. 系统设置关闭通知；2. 回 app 触发推送相关功能 app 内状态同步；引导开启；不反复弹系统框 ">
+<h3><code>PERM-05</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>通知权限曾允许后关闭</div></div>
+<div class="row"><b>测试步骤</b><div>1. 系统设置关闭通知；2. 回 App 触发推送相关功能</div></div>
+<div class="row"><b>预期结果</b><div>App 内状态同步；引导开启；不反复弹系统框</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="权限矩阵" data-text="perm-06 系统设置中修改任一权限 1. 切到设置修改；2. 回 app 直接使用对应功能 无需重启即生效；状态与系统一致 ios/android 各一次">
+<h3><code>PERM-06</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>系统设置中修改任一权限</div></div>
+<div class="row"><b>测试步骤</b><div>1. 切到设置修改；2. 回 App 直接使用对应功能</div></div>
+<div class="row"><b>预期结果</b><div>无需重启即生效；状态与系统一致</div></div>
+<div class="row"><b>数据/备注</b><div>iOS/Android 各一次</div></div>
+</article>
+<h2>账号安全</h2><div class="meta">6 条</div>
+<article class="case" data-pri="P0" data-dom="账号安全" data-text="auth-01 未登录，进入验证码页 1. 连续输入错误验证码 5 次 达到阈值后提示锁定/冷却；冷却期不可继续尝试；倒计时准确 记录第 6 次行为">
+<h3><code>AUTH-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>未登录，进入验证码页</div></div>
+<div class="row"><b>测试步骤</b><div>1. 连续输入错误验证码 5 次</div></div>
+<div class="row"><b>预期结果</b><div>达到阈值后提示锁定/冷却；冷却期不可继续尝试；倒计时准确</div></div>
+<div class="row"><b>数据/备注</b><div>记录第 6 次行为</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="账号安全" data-text="auth-02 未登录 1. 60 秒内重复点击获取验证码 3 次；2. 连续请求 10 次 60 秒内按钮禁用；超限有频控提示；不重复发短信 抓包核对请求次数">
+<h3><code>AUTH-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>未登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 60 秒内重复点击获取验证码 3 次；2. 连续请求 10 次</div></div>
+<div class="row"><b>预期结果</b><div>60 秒内按钮禁用；超限有频控提示；不重复发短信</div></div>
+<div class="row"><b>数据/备注</b><div>抓包核对请求次数</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账号安全" data-text="auth-03 账号已在设备 a 登录 1. 设备 b 登录同账号；2. 回到设备 a 操作 a 端收到挤下线提示并回登录页；重新登录可恢复 两台设备">
+<h3><code>AUTH-03</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>账号已在设备 A 登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 设备 B 登录同账号；2. 回到设备 A 操作</div></div>
+<div class="row"><b>预期结果</b><div>A 端收到挤下线提示并回登录页；重新登录可恢复</div></div>
+<div class="row"><b>数据/备注</b><div>两台设备</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账号安全" data-text="auth-04 已登录 1. 退出登录；2. 用旧 token 直接请求接口 旧 token 失效；接口返回未授权；本地缓存清理 可用抓包重放验证">
+<h3><code>AUTH-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>已登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 退出登录；2. 用旧 token 直接请求接口</div></div>
+<div class="row"><b>预期结果</b><div>旧 token 失效；接口返回未授权；本地缓存清理</div></div>
+<div class="row"><b>数据/备注</b><div>可用抓包重放验证</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="账号安全" data-text="auth-05 未登录 1. 输入 10 位/12 位/含空格/含 +86 的号码 格式校验准确；合法号码可发送；错误提示明确 号码：13800138000、+8613800138000、138 0013 8000">
+<h3><code>AUTH-05</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>未登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 输入 10 位/12 位/含空格/含 +86 的号码</div></div>
+<div class="row"><b>预期结果</b><div>格式校验准确；合法号码可发送；错误提示明确</div></div>
+<div class="row"><b>数据/备注</b><div>号码：13800138000、+8613800138000、138 0013 8000</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="账号安全" data-text="auth-06 已登录 1. 进入注销页；2. 验证手机号后取消；3. 再次进入继续注销 冷静期内可撤销；撤销后账号与数据恢复；到期后按规则删除 测试账号，谨慎执行">
+<h3><code>AUTH-06</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>已登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 进入注销页；2. 验证手机号后取消；3. 再次进入继续注销</div></div>
+<div class="row"><b>预期结果</b><div>冷静期内可撤销；撤销后账号与数据恢复；到期后按规则删除</div></div>
+<div class="row"><b>数据/备注</b><div>测试账号，谨慎执行</div></div>
+</article>
+<h2>网络</h2><div class="meta">6 条</div>
+<article class="case" data-pri="P0" data-dom="网络" data-text="net-01 使用代理限速 200kbps、延迟 800ms 1. 冷启动；2. 登录；3. 进入首页 有 loading 与超时提示；不白屏；关键请求有重试 charles/代理">
+<h3><code>NET-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>使用代理限速 200kbps、延迟 800ms</div></div>
+<div class="row"><b>测试步骤</b><div>1. 冷启动；2. 登录；3. 进入首页</div></div>
+<div class="row"><b>预期结果</b><div>有 loading 与超时提示；不白屏；关键请求有重试</div></div>
+<div class="row"><b>数据/备注</b><div>Charles/代理</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="网络" data-text="net-02 断网状态 1. 进入课程详情/报告页 明确网络错误提示；提供重试；不崩溃不卡死 飞行模式">
+<h3><code>NET-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>断网状态</div></div>
+<div class="row"><b>测试步骤</b><div>1. 进入课程详情/报告页</div></div>
+<div class="row"><b>预期结果</b><div>明确网络错误提示；提供重试；不崩溃不卡死</div></div>
+<div class="row"><b>数据/备注</b><div>飞行模式</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="网络" data-text="net-03 断网后完成本地操作 1. 恢复网络；2. 观察补报 失败流水自动补报；服务端记录完整；无重复上报 核对埋点/接口">
+<h3><code>NET-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>断网后完成本地操作</div></div>
+<div class="row"><b>测试步骤</b><div>1. 恢复网络；2. 观察补报</div></div>
+<div class="row"><b>预期结果</b><div>失败流水自动补报；服务端记录完整；无重复上报</div></div>
+<div class="row"><b>数据/备注</b><div>核对埋点/接口</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="网络" data-text="net-04 wifi 与 4g 可切换 1. 请求过程中切换网络 请求自动重试成功或给出提示；不产生重复订单/重复提交 ">
+<h3><code>NET-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>WiFi 与 4G 可切换</div></div>
+<div class="row"><b>测试步骤</b><div>1. 请求过程中切换网络</div></div>
+<div class="row"><b>预期结果</b><div>请求自动重试成功或给出提示；不产生重复订单/重复提交</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="网络" data-text="net-05 接口返回 500/超时 1. 模拟 500；2. 模拟 10s 超时 有兜底与重试上限；提示可理解；不无限转圈 代理造错">
+<h3><code>NET-05</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>接口返回 500/超时</div></div>
+<div class="row"><b>测试步骤</b><div>1. 模拟 500；2. 模拟 10s 超时</div></div>
+<div class="row"><b>预期结果</b><div>有兜底与重试上限；提示可理解；不无限转圈</div></div>
+<div class="row"><b>数据/备注</b><div>代理造错</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="网络" data-text="net-06 课程资源下载中 1. 中断网络 30s 后恢复 支持断点续传或自动重下；进度正确；不产生损坏包 记录已下载字节">
+<h3><code>NET-06</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>课程资源下载中</div></div>
+<div class="row"><b>测试步骤</b><div>1. 中断网络 30s 后恢复</div></div>
+<div class="row"><b>预期结果</b><div>支持断点续传或自动重下；进度正确；不产生损坏包</div></div>
+<div class="row"><b>数据/备注</b><div>记录已下载字节</div></div>
+</article>
+<h2>兼容性</h2><div class="meta">7 条</div>
+<article class="case" data-pri="P0" data-dom="兼容性" data-text="compat-01 ios 最低支持版本设备/模拟器 1. 安装启动；2. 走登录-首页-课程详情 可启动；无闪退；核心页面可用 ios 15.x">
+<h3><code>COMPAT-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>iOS 最低支持版本设备/模拟器</div></div>
+<div class="row"><b>测试步骤</b><div>1. 安装启动；2. 走登录-首页-课程详情</div></div>
+<div class="row"><b>预期结果</b><div>可启动；无闪退；核心页面可用</div></div>
+<div class="row"><b>数据/备注</b><div>iOS 15.x</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="兼容性" data-text="compat-02 android 7.0（api 24）设备 1. 安装启动；2. 走登录-首页-课程详情 可启动；无闪退；核心页面可用 真机或云真机">
+<h3><code>COMPAT-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>Android 7.0（API 24）设备</div></div>
+<div class="row"><b>测试步骤</b><div>1. 安装启动；2. 走登录-首页-课程详情</div></div>
+<div class="row"><b>预期结果</b><div>可启动；无闪退；核心页面可用</div></div>
+<div class="row"><b>数据/备注</b><div>真机或云真机</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兼容性" data-text="compat-03 小屏：iphone se / 720p android 1. 逐页检查首页、家长中心、报告 无截断、无按钮遮挡；可滚动到全部内容 截图对比">
+<h3><code>COMPAT-03</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>小屏：iPhone SE / 720p Android</div></div>
+<div class="row"><b>测试步骤</b><div>1. 逐页检查首页、家长中心、报告</div></div>
+<div class="row"><b>预期结果</b><div>无截断、无按钮遮挡；可滚动到全部内容</div></div>
+<div class="row"><b>数据/备注</b><div>截图对比</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兼容性" data-text="compat-04 系统字体调至最大 1. 重启 app；2. 检查主要页面 文字不截断、不重叠；按钮可点 ios 辅助功能/android 字体大小">
+<h3><code>COMPAT-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>系统字体调至最大</div></div>
+<div class="row"><b>测试步骤</b><div>1. 重启 App；2. 检查主要页面</div></div>
+<div class="row"><b>预期结果</b><div>文字不截断、不重叠；按钮可点</div></div>
+<div class="row"><b>数据/备注</b><div>iOS 辅助功能/Android 字体大小</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="兼容性" data-text="compat-05 系统深色模式 1. 切换深色；2. 检查首页/课程/弹窗 按产品策略跟随或固定；对比度可读；无白块/黑块 ">
+<h3><code>COMPAT-05</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>系统深色模式</div></div>
+<div class="row"><b>测试步骤</b><div>1. 切换深色；2. 检查首页/课程/弹窗</div></div>
+<div class="row"><b>预期结果</b><div>按产品策略跟随或固定；对比度可读；无白块/黑块</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="兼容性" data-text="compat-06 ipad/大屏 + 横屏 1. 横屏进入首页、课程、报告、打卡 布局正确；无拉伸变形；安全区适配 ipad 模拟器/真机">
+<h3><code>COMPAT-06</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>iPad/大屏 + 横屏</div></div>
+<div class="row"><b>测试步骤</b><div>1. 横屏进入首页、课程、报告、打卡</div></div>
+<div class="row"><b>预期结果</b><div>布局正确；无拉伸变形；安全区适配</div></div>
+<div class="row"><b>数据/备注</b><div>iPad 模拟器/真机</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兼容性" data-text="compat-07 刘海屏/挖孔屏 1. 检查顶部标题与底部按钮 不被遮挡；安全区留白正确 多机型截图">
+<h3><code>COMPAT-07</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>刘海屏/挖孔屏</div></div>
+<div class="row"><b>测试步骤</b><div>1. 检查顶部标题与底部按钮</div></div>
+<div class="row"><b>预期结果</b><div>不被遮挡；安全区留白正确</div></div>
+<div class="row"><b>数据/备注</b><div>多机型截图</div></div>
+</article>
+<h2>数据一致性</h2><div class="meta">6 条</div>
+<article class="case" data-pri="P0" data-dom="数据一致性" data-text="data-01 同一账号两台设备 1. 设备 a 完成一节课程；2. 设备 b 刷新首页与报告 进度、课卡状态、报告同步一致；无回退 10 秒内与 1 分钟后各查">
+<h3><code>DATA-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>同一账号两台设备</div></div>
+<div class="row"><b>测试步骤</b><div>1. 设备 A 完成一节课程；2. 设备 B 刷新首页与报告</div></div>
+<div class="row"><b>预期结果</b><div>进度、课卡状态、报告同步一致；无回退</div></div>
+<div class="row"><b>数据/备注</b><div>10 秒内与 1 分钟后各查</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="数据一致性" data-text="data-02 23:59 前后在线 1. 跨过 00:00；2. 查看打卡、每日任务、ai 精练 按自然日重置；昨日记录保留；无重复/漏发 修改系统时间需谨慎">
+<h3><code>DATA-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>23:59 前后在线</div></div>
+<div class="row"><b>测试步骤</b><div>1. 跨过 00:00；2. 查看打卡、每日任务、AI 精练</div></div>
+<div class="row"><b>预期结果</b><div>按自然日重置；昨日记录保留；无重复/漏发</div></div>
+<div class="row"><b>数据/备注</b><div>修改系统时间需谨慎</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="数据一致性" data-text="data-03 设备时区 utc+8 / utc-5 1. 切换时区后查看打卡与任务归属 日期归属符合产品定义；跨时区不产生双份奖励 记录服务端时区口径">
+<h3><code>DATA-03</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>设备时区 UTC+8 / UTC-5</div></div>
+<div class="row"><b>测试步骤</b><div>1. 切换时区后查看打卡与任务归属</div></div>
+<div class="row"><b>预期结果</b><div>日期归属符合产品定义；跨时区不产生双份奖励</div></div>
+<div class="row"><b>数据/备注</b><div>记录服务端时区口径</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="数据一致性" data-text="data-04 已登录并有进度 1. 清理缓存；2. 重开 app 登录态与学习进度保留；仅缓存资源被清理 家长中心清理缓存">
+<h3><code>DATA-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>已登录并有进度</div></div>
+<div class="row"><b>测试步骤</b><div>1. 清理缓存；2. 重开 App</div></div>
+<div class="row"><b>预期结果</b><div>登录态与学习进度保留；仅缓存资源被清理</div></div>
+<div class="row"><b>数据/备注</b><div>家长中心清理缓存</div></div>
+</article>
+<article class="case" data-pri="P0" data-dom="数据一致性" data-text="data-05 账号有多个角色 1. 切换角色；2. 查看进度、报告、打卡 数据按角色隔离；切换后不串数据 两个角色均有进度">
+<h3><code>DATA-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>账号有多个角色</div></div>
+<div class="row"><b>测试步骤</b><div>1. 切换角色；2. 查看进度、报告、打卡</div></div>
+<div class="row"><b>预期结果</b><div>数据按角色隔离；切换后不串数据</div></div>
+<div class="row"><b>数据/备注</b><div>两个角色均有进度</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="数据一致性" data-text="data-06 弱网下完成课程 1. 本地记进度；2. 恢复网络触发同步 以服务端规则合并；不丢进度不重复计数 构造本地/远端冲突">
+<h3><code>DATA-06</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>弱网下完成课程</div></div>
+<div class="row"><b>测试步骤</b><div>1. 本地记进度；2. 恢复网络触发同步</div></div>
+<div class="row"><b>预期结果</b><div>以服务端规则合并；不丢进度不重复计数</div></div>
+<div class="row"><b>数据/备注</b><div>构造本地/远端冲突</div></div>
+</article>
+<h2>兑换码</h2><div class="meta">6 条</div>
+<article class="case" data-pri="P0" data-dom="兑换码" data-text="code-01 已登录账号，持有效兑换码 1. 输入兑换码；2. 确认 兑换成功提示；权益/内容到账；可查兑换记录 有效码 1 个">
+<h3><code>CODE-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件</b><div>已登录账号，持有效兑换码</div></div>
+<div class="row"><b>测试步骤</b><div>1. 输入兑换码；2. 确认</div></div>
+<div class="row"><b>预期结果</b><div>兑换成功提示；权益/内容到账；可查兑换记录</div></div>
+<div class="row"><b>数据/备注</b><div>有效码 1 个</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兑换码" data-text="code-02 已登录 1. 输入空、纯空格、超长、特殊字符、大小写混合 格式校验提示准确；不发起无效请求；输入框限制合理 用例数据见备注">
+<h3><code>CODE-02</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>已登录</div></div>
+<div class="row"><b>测试步骤</b><div>1. 输入空、纯空格、超长、特殊字符、大小写混合</div></div>
+<div class="row"><b>预期结果</b><div>格式校验提示准确；不发起无效请求；输入框限制合理</div></div>
+<div class="row"><b>数据/备注</b><div>用例数据见备注</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兑换码" data-text="code-03 同一码已兑换过 1. 再次输入同一码 提示已使用/已兑换；不重复发放 用 code-01 的码">
+<h3><code>CODE-03</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>同一码已兑换过</div></div>
+<div class="row"><b>测试步骤</b><div>1. 再次输入同一码</div></div>
+<div class="row"><b>预期结果</b><div>提示已使用/已兑换；不重复发放</div></div>
+<div class="row"><b>数据/备注</b><div>用 CODE-01 的码</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兑换码" data-text="code-04 持过期码、未生效码 1. 分别输入 提示过期/未生效；不发放权益 需后台造码">
+<h3><code>CODE-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>持过期码、未生效码</div></div>
+<div class="row"><b>测试步骤</b><div>1. 分别输入</div></div>
+<div class="row"><b>预期结果</b><div>提示过期/未生效；不发放权益</div></div>
+<div class="row"><b>数据/备注</b><div>需后台造码</div></div>
+</article>
+<article class="case" data-pri="P2" data-dom="兑换码" data-text="code-05 有效码 1. 快速双击确认；2. 两台设备同时兑换 仅一次成功；另一端提示已使用；无重复到账 并发验证">
+<h3><code>CODE-05</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件</b><div>有效码</div></div>
+<div class="row"><b>测试步骤</b><div>1. 快速双击确认；2. 两台设备同时兑换</div></div>
+<div class="row"><b>预期结果</b><div>仅一次成功；另一端提示已使用；无重复到账</div></div>
+<div class="row"><b>数据/备注</b><div>并发验证</div></div>
+</article>
+<article class="case" data-pri="P1" data-dom="兑换码" data-text="code-06 兑换成功后 1. 查看权益与兑换记录；2. 重新登录 记录保留；权益持续有效；时间口径正确 ">
+<h3><code>CODE-06</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件</b><div>兑换成功后</div></div>
+<div class="row"><b>测试步骤</b><div>1. 查看权益与兑换记录；2. 重新登录</div></div>
+<div class="row"><b>预期结果</b><div>记录保留；权益持续有效；时间口径正确</div></div>
+</article>
+</div></div></main><script>var q=document.getElementById("q"),d=document.getElementById("d"),p=document.getElementById("p");function f(){var k=q.value.toLowerCase(),dv=d.value,pv=p.value;document.querySelectorAll(".case").forEach(function(el){var ok=(!dv||el.dataset.dom===dv)&&(!pv||el.dataset.pri===pv)&&(!k||el.dataset.text.indexOf(k)>-1);el.style.display=ok?"":"none"})}q.addEventListener("input",f);d.addEventListener("change",f);p.addEventListener("change",f);</script></body></html>

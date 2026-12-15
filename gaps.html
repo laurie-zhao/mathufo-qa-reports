@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>覆盖缺口与补充用例</title><style>
+:root{--ink:#172033;--muted:#697386;--line:#e8edf5;--canvas:#f4f7fb;--blue:#246bfe}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.hero{background:linear-gradient(135deg,#12284f,#1f5bd4 58%,#0d9fb5);color:#fff;padding:42px 20px 32px}.wrap{width:min(1000px,calc(100% - 28px));margin:0 auto}
+h1{margin:6px 0 10px;font-size:clamp(24px,4vw,36px)}.eyebrow{font-size:12px;letter-spacing:.18em;opacity:.75;text-transform:uppercase}.lede{color:rgba(255,255,255,.86);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(31,54,88,.06)}
+h2{margin:0 0 8px;font-size:20px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}
+code{font:12px/1.4 ui-monospace,Menlo,monospace;background:#f2f6fb;padding:2px 6px;border-radius:6px}
+.btn{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:10px;background:#246bfe;color:#fff;font-weight:600}
+@media(max-width:600px){table{display:block;overflow-x:auto}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Coverage Gaps</div><h1>覆盖缺口与补充用例</h1><p class="lede">原 147 条用例在 8 个方向存在缺口，本次补充 61 条，全部带具体数据与判定标准。</p></div></header>
+<main class="wrap">
+<div class="card"><h2>缺口清单</h2><table><thead><tr><th>前缀</th><th>方向</th><th>补充条数</th><th>原计划缺口</th></tr></thead><tbody><tr><td><code>IDN</code></td><td>账户身份</td><td>10</td><td>原计划未按游客/非VIP/VIP三种身份拆分预期，缺游客数据迁移、非VIP限制、VIP升降级</td></tr><tr><td><code>PAY</code></td><td>支付调起</td><td>7</td><td>原计划仅 CFM-13 涉及兑换后查询，缺调起、入口一致性、收银台 UI、取消返回、成功/失败跳转、防重复调起</td></tr><tr><td><code>PUSH</code></td><td>推送</td><td>7</td><td>原计划没有推送专项，缺权限、冷/热启动跳转、免打扰、多设备、频控</td></tr><tr><td><code>PERM</code></td><td>权限矩阵</td><td>6</td><td>原计划只有 ENV-13 一条笼统权限检查，缺相机/麦克风/相册/通知的允许与拒绝分支</td></tr><tr><td><code>AUTH</code></td><td>账号安全</td><td>6</td><td>缺验证码频控与锁定、多设备挤下线、token 失效、号码格式、注销冷静期</td></tr><tr><td><code>NET</code></td><td>网络专项</td><td>6</td><td>SYS 仅一条弱网描述，缺断网提示、补报、切网、5xx/超时、断点续传</td></tr><tr><td><code>COMPAT</code></td><td>兼容性</td><td>7</td><td>原计划未覆盖最低系统版本、小屏、字体放大、深色模式、横屏全页面、安全区</td></tr><tr><td><code>DATA</code></td><td>数据一致性</td><td>6</td><td>缺双端同步、跨天/跨时区、清缓存、角色隔离、冲突合并</td></tr><tr><td><code>CODE</code></td><td>兑换码</td><td>6</td><td>原计划无兑换码专项，缺格式、重复、过期、并发、到账</td></tr></tbody></table>
+<p style="margin-top:14px"><a class="btn" href="cases-supplement.html">查看 61 条补充用例 →</a></p></div>
+<div class="card"><h2>使用建议</h2>
+<ul>
+<li><b>冒烟集</b>：从补充与原有 P0 中挑选 25–30 条可当日执行的，作为每次构建的门禁。</li>
+<li><b>环境前置</b>：支付需沙盒账号；推送需推送后台与设备 token；权限与网络需真机/代理；兼容性需 iPad、小屏机、最低版本设备。</li>
+<li><b>执行记录</b>：每条补充用例已带「数据/备注」，执行时直接回填结果与截图。</li>
+</ul></div>
+</main></body></html>

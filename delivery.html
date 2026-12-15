@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数感星球 10.5.5 测试交付说明</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#1b2331;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(900px,calc(100% - 28px));margin:0 auto;padding:28px 0 60px}
+h1{font-size:26px;margin:6px 0 4px;line-height:1.3}
+.sub{color:#6b7686;font-size:13px;margin-bottom:22px}
+h2{font-size:18px;margin:30px 0 10px;padding-left:10px;border-left:4px solid #2b6cf6}
+h3{font-size:15px;margin:18px 0 8px;color:#2b3a4d}
+.card{background:#fff;border:1px solid #e6ebf2;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;line-height:1.2}
+.kpi span{font-size:12px;color:#6b7686}
+.ok b{color:#12855b}.warn b{color:#b06f00}.bad b{color:#cf3b42}.mut b{color:#59677d}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+th{background:#f7f9fc;font-weight:600;color:#4a5668;font-size:12.5px}
+code{background:#f2f5fa;padding:1px 5px;border-radius:4px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid #e2e8f2;background:#f8fafd;color:#5a6675}
+.p1{border-color:#f3c8cb;background:#fdeef0;color:#c0323a}
+.p2{border-color:#f4dfb8;background:#fdf6e9;color:#a86a00}
+.note{background:#fff9ec;border:1px solid #f4e3bf;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#6d5620}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#3b4759;word-break:break-all}
+a{color:#2b6cf6;text-decoration:none}
+</style></head><body><div class="wrap">
+
+<h1>数感星球 App 10.5.5 · 测试交付说明</h1>
+<div class="sub">交付日期 2026-12-04 · Android 真机（Xiaomi 2211133C / Android 15）+ iPhone 16 Pro 模拟器 · 预发布环境</div>
+
+<h2>一、本次交付内容</h2>
+<div class="card">
+<ul>
+<li><b>报告三页</b>：主页（结论 + 147 条逐条结果）、缺陷页（5 个缺陷含截图）、证据页（229 组用例证据、329 张内嵌截图）</li>
+<li><b>证据目录</b>：<code>artifacts/evidence/&lt;用例编号&gt;/</code>，一个用例一个文件夹，文件名带序号与说明</li>
+<li><b>5 份缺陷单</b>，每条含环境、复现步骤、根因、截图</li>
+<li><b>3 份专项文档</b>：BUG-005 完整复现步骤（可直接转开发）、VIP 三账号降级对比、后端配置需求单</li>
+</ul>
+</div>
+
+<h2>二、总体结果</h2>
+
+<div class="kpis">
+  <div class="kpi"><b>147</b><span>官方计划用例</span></div>
+  <div class="kpi ok"><b>49</b><span>通过</span></div>
+  <div class="kpi warn"><b>35</b><span>部分通过</span></div>
+  <div class="kpi bad"><b>3</b><span>不通过</span></div>
+  <div class="kpi mut"><b>36</b><span>阻塞</span></div>
+  <div class="kpi mut"><b>24</b><span>不适用</span></div>
+  <div class="kpi"><b>5</b><span>缺陷</span></div>
+  <div class="kpi"><b>229</b><span>证据组</span></div>
+</div>
+
+<div class="card">
+<table>
+<thead><tr><th>用例集</th><th>条数</th><th>结果</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>官方计划用例（PLAN）</td><td>147</td><td>通过 49 / 部分 35 / 不通过 3 / 阻塞 36 / 不适用 24</td><td>按《数感星球App_10.5.5_测试用例.xlsx》逐条给出结论</td></tr>
+<tr><td>角色管理专项（ROLE）</td><td>24</td><td>通过 19 / 部分 3 / 未执行 2</td><td>对标《MathUFO_功能测试用例_VIP主线》TC-PARENT-ROLE-AUTO-001~024</td></tr>
+<tr><td>参考用例后补充（INS）</td><td>12</td><td>通过 12</td><td>读完 VIP 主线用例后补的自测盲区：手势切分类、年级联动、奖励类型、进度递增、数据一致性</td></tr>
+<tr><td>补充用例（SUP）</td><td>40</td><td>通过 34 / 部分 4 / 不通过 2</td><td>其中 29 条与 PLAN 重叠（复核），真新增 11 条</td></tr>
+<tr><td>异常与边界（EXB）</td><td>36</td><td>通过 25 / 部分 5 / 不通过 2 / 未执行 4</td><td>其中 23 条与 PLAN 重叠（复核），真新增 13 条</td></tr>
+<tr><td>计划外检查（X）</td><td>27</td><td>通过 22 / 部分 3 / 不通过 1 / 阻塞 1</td><td>支付、付费墙、iOS、Cocos、VIP 过期降级等</td></tr>
+</tbody></table>
+</div>
+
+<h2>三、缺陷清单（5 个）</h2>
+<div class="card">
+<table><thead><tr><th>编号</th><th>缺陷</th><th>严重度</th><th>设备</th><th>根因/要点</th></tr></thead><tbody><tr><td><code>BUG-001</code></td><td>开屏广告点击「跳过」无响应，页面卡死</td><td><span class="tag p2">中 · P2</span></td><td>iPhone 模拟器</td><td>跳过按钮点击事件已上报但页面不关闭</td></tr><tr><td><code>BUG-002</code></td><td>欢迎动画去重维度不一致：同账号新建角色当天不弹</td><td><span class="tag p2">中 · P2</span></td><td>Android 真机</td><td>服务端 read_today 按角色算，客户端用账号级 viewedGreets 二次去重</td></tr><tr><td><code>BUG-003</code></td><td>清理缓存卡死：大小一直「计算中」，残留 toast 锁住设置页</td><td><span class="tag p1">高 · P1</span></td><td>Android 真机</td><td>calculateCacheSize 不回调、clearDiskCache 不返回，disableClick toast 锁死 10 分钟</td></tr><tr><td><code>BUG-004</code></td><td>打开 WebDAV 服务导致 App 原生崩溃</td><td><span class="tag p2">中 · P2</span></td><td>Android 真机</td><td>libc abort ← ExpoWebdavServerModule_webdav，正式包未隐藏内部工具入口</td></tr><tr><td><code>BUG-005</code></td><td>关卡结算页「继续」无响应，课次无法完成、无法打卡</td><td><span class="tag p1">高 · P1</span></td><td>Android 真机（VIP+非VIP）</td><td>跳过路径未置位完成标志，结算层按钮事件未绑定，倒计时冻在 3s</td></tr></tbody></table>
+<div class="note" style="margin-top:12px">
+其中 <b>BUG-003（清理缓存卡死）</b> 与 <b>BUG-005（结算页卡死）</b> 建议优先，两者都会让用户进入无法退出的死状态，只能强杀 App。
+BUG-005 还连带阻塞打卡链路：跳过 → 课次完不成 → 不产生打卡 → 礼物永不解锁。
+</div>
+</div>
+
+<h2>四、阻塞项构成（36 条）</h2>
+<div class="card">
+<table><thead><tr><th>阻塞分组</th><th>条数</th><th>所需条件</th></tr></thead><tbody><tr><td>ONB 新手引导</td><td>11</td><td>需要后端 <code>is_finish_guide=false</code> + <code>should_present=true</code> + <code>page_variant</code>，以及可重置引导标记的接口</td></tr><tr><td>WLC 欢迎动画</td><td>8</td><td>需要服务端下发第 1/2/3 天动画 id 与多日数据；部分条目需人耳听音频</td></tr><tr><td>AIR AI 精练入口</td><td>8</td><td>需要 AI 精练任务配置与运营造数（推荐类型、两种动画形态、完成态）</td></tr><tr><td>HOME / LRN / DAY / SOC / SYS</td><td>9</td><td>需要旧版本包、运营 Banner/红点、USB 断网调试、可控造数</td></tr></tbody></table>
+<div class="note" style="margin-top:12px">
+这 36 条均已在报告里写明「缺什么才能跑」，不是漏测。其中 ONB 11 + WLC 8 + AIR 8 = 27 条在后端开关到位后可一次性解除。
+</div>
+</div>
+
+<h2>五、口径与已知偏差（请重点看）</h2>
+<div class="card">
+<ul>
+<li><b>两个指标不要混用</b>：「已执行 87 条」= 通过 + 部分通过 + 不通过；「完整通过 49 条」= 所有断言都验到。差额 35 条是部分通过，每条都写了缺什么。</li>
+<li><b>76 条补充用例含 52 条重复</b>：SUP 40 条 + EXB 36 条中，52 条与官方 147 条重叠（表内「性质」列已标注对应 PLAN 编号），真新增仅 24 条。这部分是流程失误，重复验证不产生新信息。</li>
+<li><b>需求变更不计漏测</b>：打卡奖励 A/B 分组、报告未读 New 标签、已领取奖励置灰、打卡成功页跳过报告、家园资源加载失败提示、LRN-10 的 a/b 组差异 —— 共 6 项需求已去掉，本轮不测。</li>
+<li><b>横屏/旋转不测</b>：按约定手机不测横屏，横屏属 iPad 专项（已于 11-30 停止）。</li>
+<li><b>游戏只验可进入与显示</b>：Cocos 关卡只验能否进入、画面是否正常，音效与像素级表现不验。</li>
+<li><b>测试数据说明</b>：过程中创建过角色 TesterA / TesterB / XiaoMing，删除过角色「可乐」与 XiaoMing；账号 10780010086 / 15900010086 / 15850010086 均为测试账号。</li>
+</ul>
+</div>
+
+<h2>六、如何查看</h2>
+<div class="card">
+<ul>
+<li>报告主页：<a href="index.html">report/index.html</a>（顶部可搜索、按状态筛选）</li>
+<li>缺陷汇总：<a href="defects.html">report/defects.html</a>（5 个缺陷，每个带复现步骤与截图）</li>
+<li>用例证据：<a href="evidence.html">report/evidence.html</a>（229 组，按通过/部分/不通过/缺陷筛选）</li>
+</ul>
+<div class="note" style="margin-top:10px">
+三个页面都是单文件（截图 base64 内嵌），可以直接单独发给别人，双击即可打开，不需要同目录其他文件。
+</div>
+</div>
+
+<h2>七、文件位置</h2>
+<div class="card">
+<table><thead><tr><th>内容</th><th>路径（相对项目根 ~/Projects/数感星球项目）</th></tr></thead><tbody><tr><td>报告主页（含缺陷页入口）</td><td class="path">report/index.html</td></tr><tr><td>缺陷汇总页</td><td class="path">report/defects.html</td></tr><tr><td>用例证据页（截图内嵌）</td><td class="path">report/evidence.html</td></tr><tr><td>证据索引（人读）</td><td class="path">artifacts/evidence/INDEX.md</td></tr><tr><td>证据索引（机读）</td><td class="path">artifacts/evidence/index.json</td></tr><tr><td>证据截图目录</td><td class="path">artifacts/evidence/<用例编号>/</td></tr><tr><td>缺陷单</td><td class="path">artifacts/defect-BUG-00X-*.md</td></tr><tr><td>BUG-005 复现步骤（可直接发开发）</td><td class="path">artifacts/BUG-005-复现步骤.md</td></tr><tr><td>VIP 降级对比（三账号）</td><td class="path">artifacts/VIP降级对比.md</td></tr><tr><td>后端配置需求单</td><td class="path">artifacts/后端配置需求-ONB-AIR-WLC.md</td></tr><tr><td>执行记录（按天）</td><td class="path">artifacts/执行记录-20261125.md</td></tr><tr><td>报告生成脚本</td><td class="path">scripts/build_report.py</td></tr><tr><td>证据归档脚本</td><td class="path">scripts/build_evidence.py</td></tr></tbody></table>
+<div class="sub" style="margin-top:10px;margin-bottom:0">Git 交付仓库：<code>mathufo-qa / reports/2026-11-25-shugan-regression/</code>（最新提交 201d3ae）</div>
+</div>
+
+<h2>八、如果继续推进</h2>
+<div class="card">
+<ul>
+<li><b>后端开关到位</b>（ONB / WLC / AIR，共 27 条）→ 一次可把完整通过从 49 推到 70 左右</li>
+<li><b>插 USB 线</b> → 可解锁 LRN-07 / LRN-09 / SYS-03 三条断网类用例</li>
+<li><b>BUG-005 修复后</b> → 可重跑 DAY-09、SOC-08 以及打卡链路相关条目</li>
+<li><b>提供 10.5.3 / 10.5.4 安装包</b> → 可补 ENV-05 跨版本升级与 HOME-04 覆盖安装</li>
+</ul>
+</div>
+
+<div class="sub" style="margin-top:28px">生成时间：2026-12-04 16:23 · 数据源：scripts/build_report.py + artifacts/evidence/index.json</div>
+</div></body></html>
