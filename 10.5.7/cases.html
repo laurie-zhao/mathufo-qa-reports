@@ -1,0 +1,645 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数感星球 10.5.7 测试用例（85 条）</title><style>
+:root{--ink:#172033;--muted:#697386;--line:#e8edf5;--paper:#fff;--canvas:#f4f7fb;--blue:#246bfe;--green:#168b5b;--amber:#ad6d00;--red:#d43f45;--slate:#6f7b90}
+*{box-sizing:border-box}body{overflow-x:hidden;margin:0;background:var(--canvas);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.hero{background:linear-gradient(135deg,#12284f,#1f5bd4 58%,#0d9fb5);color:#fff;padding:44px 20px 34px}.wrap{width:min(1000px,calc(100% - 28px));margin:0 auto}
+h1{margin:6px 0 10px;font-size:clamp(24px,4vw,36px)}.eyebrow{font-size:12px;letter-spacing:.18em;opacity:.75;text-transform:uppercase}.lede{color:rgba(255,255,255,.86);margin:0;max-width:820px}
+.lede a{color:#fff;text-decoration:underline}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(31,54,88,.06)}
+h2{margin:0 0 6px;font-size:20px}.meta{color:var(--muted);font-size:12px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+.stat b{display:block;font-size:24px;line-height:1.2}.stat span{color:var(--muted);font-size:12px}
+.stat.p0 b{color:#b3312f}.stat.p1 b{color:#8a5a00}.stat.p2 b{color:#5c6878}.stat.ok b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7f9fc;font-weight:600;color:#4a5668;font-size:12.5px}
+code{font:12px/1.4 ui-monospace,Menlo,monospace;background:#f2f6fb;padding:2px 6px;border-radius:6px}
+ol,ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nav a{color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.filters select,.filters input{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:13px inherit;background:#fbfdff}
+.case{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}.case:first-of-type{border-top:0}
+.case h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:700}.p0{color:#b3312f;background:#fdeceb}.p1{color:#8a5a00;background:#fdf3dd}.p2{color:#5c6878;background:#eef1f5}
+.row{display:grid;grid-template-columns:110px 1fr;gap:8px;margin:4px 0}.row b{color:var(--muted);font-weight:600;font-size:12px;padding-top:2px}
+.toc{display:flex;gap:8px;flex-wrap:wrap}.toc a{max-width:100%;white-space:normal;font-size:13px;border:1px solid var(--line);padding:6px 11px;border-radius:999px;color:#334;background:#fbfdff;text-decoration:none}
+a{color:var(--blue)}
+@media(max-width:600px){.row{grid-template-columns:1fr}.row b{padding-top:6px}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Test Cases · 10.5.7</div>
+<h1>数感星球 App 10.5.7 · 测试用例</h1><p class="lede">共 85 条，7 个模块，按 P0/P1/P2 分级。数据来源：10.5.7 版本功能用例表。</p><div class="nav"><a href="index.html">版本概览</a><a href="../">10.5.5 回归报告</a></div></div></header>
+<main class="wrap"><div class="card"><h2>模块</h2><div class="toc">
+<a href="#m-0">付费课米兔引导 · 14</a>
+<a href="#m-1">开屏视频活动 · 16</a>
+<a href="#m-2">花式欢迎 · 16</a>
+<a href="#m-3">VIP庆祝动画 · 13</a>
+<a href="#m-4">支付后黄紫页 · 18</a>
+<a href="#m-5">社交分组埋点 · 3</a>
+<a href="#m-6">构建与联动 · 5</a>
+</div></div>
+<div class="card"><div class="filters"><input id="q" placeholder="搜索编号 / 前置 / 步骤 / 预期…"><select id="p"><option value="">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select></div><div id="list">
+<h2 id="m-0" style="margin-top:18px">付费课米兔引导</h2><div class="meta">14 条</div>
+<article class="case" data-pri="P0" data-text="rabbit-01 付费课米兔引导 实验 trial_lesson_mitu_guide_202612 为 /a、未下发或未知值；开发包也保持 a 冷启动进入首页和 l0 课次详情 不展示主线课米兔，不预留额外间距，不走新引导；原体验课/线路不变">
+<h3><code>RABBIT-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>实验 trial_lesson_mitu_guide_202612 为 /A、未下发或未知值；开发包也保持 A</div></div>
+<div class="row"><b>操作步骤</b><div>冷启动进入首页和 L0 课次详情</div></div>
+<div class="row"><b>预期结果</b><div>不展示主线课米兔，不预留额外间距，不走新引导；原体验课/线路不变</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="rabbit-02 付费课米兔引导 实验 /b；已付费；竖屏；当前 l0(7000)；课次 467「学习1」有效；未完成 进入首页，等待首页弹窗关闭 付费主线课卡片上方预留间距；p01–p06 入场、气泡、拍卡光效、手部与语音正常，气泡不被固定级别栏遮挡">
+<h3><code>RABBIT-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>实验 /B；已付费；竖屏；当前 L0(7000)；课次 467「学习1」有效；未完成</div></div>
+<div class="row"><b>操作步骤</b><div>进入首页，等待首页弹窗关闭</div></div>
+<div class="row"><b>预期结果</b><div>付费主线课卡片上方预留间距；P01–P06 入场、气泡、拍卡光效、手部与语音正常，气泡不被固定级别栏遮挡</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="rabbit-03 付费课米兔引导 同上，首页引导播放中与待机中 上滑列表并滑回顶部 入场/待机时米兔、气泡、首卡不穿过固定级别栏进入头像区；仅滚动到顶部且引导存在时允许溢出，滑回后仍贴卡且不重播入场">
+<h3><code>RABBIT-03</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>同上，首页引导播放中与待机中</div></div>
+<div class="row"><b>操作步骤</b><div>上滑列表并滑回顶部</div></div>
+<div class="row"><b>预期结果</b><div>入场/待机时米兔、气泡、首卡不穿过固定级别栏进入头像区；仅滚动到顶部且引导存在时允许溢出，滑回后仍贴卡且不重播入场</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="rabbit-04 付费课米兔引导 b 组；首页首次播放完成；同一进程未杀进程 切 tab 再回、切后台再回、进入 l0 详情但不进 cocos 后返回首页 首页米兔保持待机，不重播入场和语音；列表不留错位空白">
+<h3><code>RABBIT-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；首页首次播放完成；同一进程未杀进程</div></div>
+<div class="row"><b>操作步骤</b><div>切 Tab 再回、切后台再回、进入 L0 详情但不进 Cocos 后返回首页</div></div>
+<div class="row"><b>预期结果</b><div>首页米兔保持待机，不重播入场和语音；列表不留错位空白</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="rabbit-05 付费课米兔引导 b 组；当天首页已播放（或详情已播放） 杀掉 app 重新启动，再进首页与 l0 详情 当天不再展示首页或详情引导（即使从未进入游戏）；不残留待机米兔">
+<h3><code>RABBIT-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；当天首页已播放（或详情已播放）</div></div>
+<div class="row"><b>操作步骤</b><div>杀掉 App 重新启动，再进首页与 L0 详情</div></div>
+<div class="row"><b>预期结果</b><div>当天不再展示首页或详情引导（即使从未进入游戏）；不残留待机米兔</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="rabbit-06 付费课米兔引导 b 组；进入课次 467 的课程列表 首次进入详情观察；退出后再进第二次 首次详情显示 p07–p09 入场/拍卡/光效；第二次同进程仅待机，不重播入场与语音">
+<h3><code>RABBIT-06</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；进入课次 467 的课程列表</div></div>
+<div class="row"><b>操作步骤</b><div>首次进入详情观察；退出后再进第二次</div></div>
+<div class="row"><b>预期结果</b><div>首次详情显示 P07–P09 入场/拍卡/光效；第二次同进程仅待机，不重播入场与语音</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="rabbit-07 付费课米兔引导 b 组；在课程详情或下载弹窗 点击下载、取消下载、返回首页，不真正进入 cocos 下载/取消下载不记为进入游戏；当次运行内首页米兔仍在待机，不消耗“已进入”标记">
+<h3><code>RABBIT-07</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；在课程详情或下载弹窗</div></div>
+<div class="row"><b>操作步骤</b><div>点击下载、取消下载、返回首页，不真正进入 Cocos</div></div>
+<div class="row"><b>预期结果</b><div>下载/取消下载不记为进入游戏；当次运行内首页米兔仍在待机，不消耗“已进入”标记</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="rabbit-08 付费课米兔引导 b 组；真正进入目标 cocos 游戏（课次 467、环节 1、关卡 1001） 进入后返回首页，再进详情；观察当天与次日 进入一次后当天首页和详情均隐藏；未通关时次日可再次展示一轮">
+<h3><code>RABBIT-08</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；真正进入目标 Cocos 游戏（课次 467、环节 1、关卡 1001）</div></div>
+<div class="row"><b>操作步骤</b><div>进入后返回首页，再进详情；观察当天与次日</div></div>
+<div class="row"><b>预期结果</b><div>进入一次后当天首页和详情均隐藏；未通关时次日可再次展示一轮</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="rabbit-09 付费课米兔引导 b 组；仅进入但未通关；或通关「海上旅行团」关 1001 分别返回；通关后再进其它关卡/首页/详情 只进入不永久隐藏（按天恢复）；通关关 1001 后永久不再展示，即使课次其他环节未完成、总分未上报；旧整节/整课完成记录也视为完成">
+<h3><code>RABBIT-09</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；仅进入但未通关；或通关「海上旅行团」关 1001</div></div>
+<div class="row"><b>操作步骤</b><div>分别返回；通关后再进其它关卡/首页/详情</div></div>
+<div class="row"><b>预期结果</b><div>只进入不永久隐藏（按天恢复）；通关关 1001 后永久不再展示，即使课次其他环节未完成、总分未上报；旧整节/整课完成记录也视为完成</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="rabbit-10 付费课米兔引导 b 组；在其他关卡获得星星，未完成 467/1001 返回并重启 不误判为已通关，不永久隐藏；非目标游戏进入也不记为目标进入">
+<h3><code>RABBIT-10</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；在其他关卡获得星星，未完成 467/1001</div></div>
+<div class="row"><b>操作步骤</b><div>返回并重启</div></div>
+<div class="row"><b>预期结果</b><div>不误判为已通关，不永久隐藏；非目标游戏进入也不记为目标进入</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="rabbit-11 付费课米兔引导 未付费体验课账号；或非目标课次/等级；或横屏/hd；或系统减弱动态 进入首页与课次详情 主线付费课米兔不展示；原体验课 b 组米兔、落点、光效与已播规则不受影响">
+<h3><code>RABBIT-11</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>未付费体验课账号；或非目标课次/等级；或横屏/HD；或系统减弱动态</div></div>
+<div class="row"><b>操作步骤</b><div>进入首页与课次详情</div></div>
+<div class="row"><b>预期结果</b><div>主线付费课米兔不展示；原体验课 B 组米兔、落点、光效与已播规则不受影响</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="rabbit-12 付费课米兔引导 b 组分组延迟返回、后变为 b、再回滚 a；或切换账号/孩子 分别观察并检查按用户/日记录 a 时不消耗当天标记；迟到 b 才展示；回滚 a 隐藏；不同账号数据隔离，不复用另一用户已播状态">
+<h3><code>RABBIT-12</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组分组延迟返回、后变为 B、再回滚 A；或切换账号/孩子</div></div>
+<div class="row"><b>操作步骤</b><div>分别观察并检查按用户/日记录</div></div>
+<div class="row"><b>预期结果</b><div>A 时不消耗当天标记；迟到 B 才展示；回滚 A 隐藏；不同账号数据隔离，不复用另一用户已播状态</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="rabbit-13 付费课米兔引导 b 组首页米兔存在 观察拍卡光效和扫光边界 光效/扫光贴合主线课卡片圆角，不越界；米兔在首页悬浮副本与滚动列表不重复渲染两份；横竖屏切换无裁切">
+<h3><code>RABBIT-13</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组首页米兔存在</div></div>
+<div class="row"><b>操作步骤</b><div>观察拍卡光效和扫光边界</div></div>
+<div class="row"><b>预期结果</b><div>光效/扫光贴合主线课卡片圆角，不越界；米兔在首页悬浮副本与滚动列表不重复渲染两份；横竖屏切换无裁切</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P2" data-text="rabbit-14 付费课米兔引导 b 组；埋点/实验属性 进入首页/详情并进入 cocos 实验 super property 对应 exp6；用户分组按服务端返回，不由客户端分流；无额外重复曝光/领取">
+<h3><code>RABBIT-14</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件与场景</b><div>B 组；埋点/实验属性</div></div>
+<div class="row"><b>操作步骤</b><div>进入首页/详情并进入 Cocos</div></div>
+<div class="row"><b>预期结果</b><div>实验 super property 对应 exp6；用户分组按服务端返回，不由客户端分流；无额外重复曝光/领取</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<h2 id="m-1" style="margin-top:18px">开屏视频活动</h2><div class="meta">16 条</div>
+<article class="case" data-pri="P0" data-text="splash-01 开屏视频活动 服务端返回 popup_type=activity、extra.render_mode=splash_video、有效 resource_id；账号符合现有活动弹窗资格；竖屏冷启动 首次进入首页 开屏视频作为活动弹窗展示，优先于普通活动；关闭后继续本轮其余活动，不重复展示">
+<h3><code>SPLASH-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>服务端返回 popup_type=activity、extra.render_mode=splash_video、有效 resource_id；账号符合现有活动弹窗资格；竖屏冷启动</div></div>
+<div class="row"><b>操作步骤</b><div>首次进入首页</div></div>
+<div class="row"><b>预期结果</b><div>开屏视频作为活动弹窗展示，优先于普通活动；关闭后继续本轮其余活动，不重复展示</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-02 开屏视频活动 竖屏冷启动；存在开屏视频候选 分别在热启动、后台回前台、从其他页面返回首页时观察 只在冷启动首次首页流程展示；热启动/回前台/路由返回不触发">
+<h3><code>SPLASH-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>竖屏冷启动；存在开屏视频候选</div></div>
+<div class="row"><b>操作步骤</b><div>分别在热启动、后台回前台、从其他页面返回首页时观察</div></div>
+<div class="row"><b>预期结果</b><div>只在冷启动首次首页流程展示；热启动/回前台/路由返回不触发</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-03 开屏视频活动 横屏 hd 首页或平板横屏 冷启动进入首页 开屏视频不展示（仅竖屏），正常走其他弹窗，不出现横屏错位">
+<h3><code>SPLASH-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>横屏 HD 首页或平板横屏</div></div>
+<div class="row"><b>操作步骤</b><div>冷启动进入首页</div></div>
+<div class="row"><b>预期结果</b><div>开屏视频不展示（仅竖屏），正常走其他弹窗，不出现横屏错位</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-04 开屏视频活动 资源包内含恰好 3 个有效 mp4，已在可写目录或随包提供 冷启动展示并看完 3 条视频 按 1→2→3 顺序自动播放；第三条结束停在第三张并显示“重播”；点击重播从第一条重新完整播放">
+<h3><code>SPLASH-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源包内含恰好 3 个有效 MP4，已在可写目录或随包提供</div></div>
+<div class="row"><b>操作步骤</b><div>冷启动展示并看完 3 条视频</div></div>
+<div class="row"><b>预期结果</b><div>按 1→2→3 顺序自动播放；第三条结束停在第三张并显示“重播”；点击重播从第一条重新完整播放</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-05 开屏视频活动 资源依赖数量不是 3、文件名非法、文件大小非法、重复文件名 冷启动 候选无效，弹窗跳过；本轮普通活动正常展示，无黑屏/崩溃">
+<h3><code>SPLASH-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源依赖数量不是 3、文件名非法、文件大小非法、重复文件名</div></div>
+<div class="row"><b>操作步骤</b><div>冷启动</div></div>
+<div class="row"><b>预期结果</b><div>候选无效，弹窗跳过；本轮普通活动正常展示，无黑屏/崩溃</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-06 开屏视频活动 随包资源只安装了部分文件，另一部分可复制 冷启动触发资源准备 自动补齐并复制全部 3 个随包视频；本次可展示；下次复用已就绪资源，不重复安装">
+<h3><code>SPLASH-06</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>随包资源只安装了部分文件，另一部分可复制</div></div>
+<div class="row"><b>操作步骤</b><div>冷启动触发资源准备</div></div>
+<div class="row"><b>预期结果</b><div>自动补齐并复制全部 3 个随包视频；本次可展示；下次复用已就绪资源，不重复安装</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="splash-07 开屏视频活动 资源未随包，首次需下载 冷启动 后台发起下载但本次不阻塞，普通活动继续；下载完成后下次冷启动可展示">
+<h3><code>SPLASH-07</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源未随包，首次需下载</div></div>
+<div class="row"><b>操作步骤</b><div>冷启动</div></div>
+<div class="row"><b>预期结果</b><div>后台发起下载但本次不阻塞，普通活动继续；下载完成后下次冷启动可展示</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="splash-08 开屏视频活动 资源安装慢、超过 15 秒；随包复制超过 1.5 秒；准备中 app 切后台 分别触发 未就绪不等待到阻塞，直接跳过并继续普通活动；切后台后丢弃开屏候选">
+<h3><code>SPLASH-08</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源安装慢、超过 15 秒；随包复制超过 1.5 秒；准备中 App 切后台</div></div>
+<div class="row"><b>操作步骤</b><div>分别触发</div></div>
+<div class="row"><b>预期结果</b><div>未就绪不等待到阻塞，直接跳过并继续普通活动；切后台后丢弃开屏候选</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-09 开屏视频活动 开屏视频播放中 看完第一条自动切第二条；手动滑到已观看一半的视频；滑回已看完的视频 切换后仅在卡片到达居中且可显示首帧时播放；中途切入从记录位置续播；已看完重新进入从 0 开始">
+<h3><code>SPLASH-09</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>开屏视频播放中</div></div>
+<div class="row"><b>操作步骤</b><div>看完第一条自动切第二条；手动滑到已观看一半的视频；滑回已看完的视频</div></div>
+<div class="row"><b>预期结果</b><div>切换后仅在卡片到达居中且可显示首帧时播放；中途切入从记录位置续播；已看完重新进入从 0 开始</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-10 开屏视频活动 开屏视频页 左右滑动：短慢拖拽、超过阈值快拖、到头继续拖、系统开启减弱动态效果 轨道随手势移动；短慢拖回弹，不换页；达到阈值切相邻卡；首尾不循环；减弱动态下直接切页无动画">
+<h3><code>SPLASH-10</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>开屏视频页</div></div>
+<div class="row"><b>操作步骤</b><div>左右滑动：短慢拖拽、超过阈值快拖、到头继续拖、系统开启减弱动态效果</div></div>
+<div class="row"><b>预期结果</b><div>轨道随手势移动；短慢拖回弹，不换页；达到阈值切相邻卡；首尾不循环；减弱动态下直接切页无动画</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-11 开屏视频活动 开屏视频播放中 点击静音/取消静音；切后台再回前台 静音立即影响当前播放；后台暂停，回前台继续；视频声音不与 app 背景音乐叠加">
+<h3><code>SPLASH-11</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>开屏视频播放中</div></div>
+<div class="row"><b>操作步骤</b><div>点击静音/取消静音；切后台再回前台</div></div>
+<div class="row"><b>预期结果</b><div>静音立即影响当前播放；后台暂停，回前台继续；视频声音不与 App 背景音乐叠加</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="splash-12 开屏视频活动 开屏视频播放中 点击“跳过”或 android 物理返回键；退出后检查背景音乐 只关闭一次；skip 埋点只报一次；app 背景音乐按用户原设置恢复（原本关闭则不重新打开）">
+<h3><code>SPLASH-12</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>开屏视频播放中</div></div>
+<div class="row"><b>操作步骤</b><div>点击“跳过”或 Android 物理返回键；退出后检查背景音乐</div></div>
+<div class="row"><b>预期结果</b><div>只关闭一次；skip 埋点只报一次；App 背景音乐按用户原设置恢复（原本关闭则不重新打开）</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="splash-13 开屏视频活动 播放视频加载/播放失败（文件损坏/解码错误） 触发错误 直接关闭，不记录 skip；不黑屏卡死；关闭后继续普通活动队列">
+<h3><code>SPLASH-13</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>播放视频加载/播放失败（文件损坏/解码错误）</div></div>
+<div class="row"><b>操作步骤</b><div>触发错误</div></div>
+<div class="row"><b>预期结果</b><div>直接关闭，不记录 skip；不黑屏卡死；关闭后继续普通活动队列</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="splash-14 开屏视频活动 开屏视频成功展示 观察服务端计数/原生 onshown 与关闭后的队列 弹出即用原 popup_id 标记已看一次；与看完/跳过无关；同一会话不重复展示，关闭后才恢复后续活动">
+<h3><code>SPLASH-14</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>开屏视频成功展示</div></div>
+<div class="row"><b>操作步骤</b><div>观察服务端计数/原生 onShown 与关闭后的队列</div></div>
+<div class="row"><b>预期结果</b><div>弹出即用原 popup_id 标记已看一次；与看完/跳过无关；同一会话不重复展示，关闭后才恢复后续活动</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P2" data-text="splash-15 开屏视频活动 埋点检查 触发 loaded、completed、skip、错误 loaded/completed/skip 均带 popup_id、resource_id、video_index、video_name；同一次操作不重复；错误不报 skip">
+<h3><code>SPLASH-15</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件与场景</b><div>埋点检查</div></div>
+<div class="row"><b>操作步骤</b><div>触发 loaded、completed、skip、错误</div></div>
+<div class="row"><b>预期结果</b><div>loaded/completed/skip 均带 popup_id、resource_id、video_index、video_name；同一次操作不重复；错误不报 skip</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="splash-16 开屏视频活动 小屏 iphone、刘海/灵动岛、ipad 竖屏、android 低端机；缺少图标字体 检查布局与图标 标题、米兔、卡片、分页点、跳过按钮适配安全区且不裁切；音量/跳过/重播图标正常显示">
+<h3><code>SPLASH-16</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>小屏 iPhone、刘海/灵动岛、iPad 竖屏、Android 低端机；缺少图标字体</div></div>
+<div class="row"><b>操作步骤</b><div>检查布局与图标</div></div>
+<div class="row"><b>预期结果</b><div>标题、米兔、卡片、分页点、跳过按钮适配安全区且不裁切；音量/跳过/重播图标正常显示</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<h2 id="m-2" style="margin-top:18px">花式欢迎</h2><div class="meta">16 条</div>
+<article class="case" data-pri="P0" data-text="reward-01 花式欢迎 资源 3170 已发布 5 个奖励动画 id（317004–317008），服务端下发未看过的候选 分别触发 5/9/14/20/30 天奖励场景 客户端按 animation_id 或动作前缀识别 d5/d9/d14/d20/d30，不按登录日/序号猜测；五套都可进入正式欢迎">
+<h3><code>REWARD-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源 3170 已发布 5 个奖励动画 ID（317004–317008），服务端下发未看过的候选</div></div>
+<div class="row"><b>操作步骤</b><div>分别触发 5/9/14/20/30 天奖励场景</div></div>
+<div class="row"><b>预期结果</b><div>客户端按 animation_id 或动作前缀识别 D5/D9/D14/D20/D30，不按登录日/序号猜测；五套都可进入正式欢迎</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="reward-02 花式欢迎 同一响应同时有普通欢迎与多个奖励候选；以及首个候选不是奖励的情况 构造候选顺序和优先级 首候选是奖励时只选优先级最高的奖励；首候选不是奖励时保持原顺序，不跨类型重排；已看/无配置/无卡面不选">
+<h3><code>REWARD-02</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>同一响应同时有普通欢迎与多个奖励候选；以及首个候选不是奖励的情况</div></div>
+<div class="row"><b>操作步骤</b><div>构造候选顺序和优先级</div></div>
+<div class="row"><b>预期结果</b><div>首候选是奖励时只选优先级最高的奖励；首候选不是奖励时保持原顺序，不跨类型重排；已看/无配置/无卡面不选</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-03 花式欢迎 正式欢迎；当月打卡数据和真实蓝图已到达 进入欢迎并查看进度轨道 只展示当前月真实打卡数、真实礼物、已领取/锁定状态与贴纸；不显示调试样例数据；无发放/打卡计算由客户端自行判定">
+<h3><code>REWARD-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>正式欢迎；当月打卡数据和真实蓝图已到达</div></div>
+<div class="row"><b>操作步骤</b><div>进入欢迎并查看进度轨道</div></div>
+<div class="row"><b>预期结果</b><div>只展示当前月真实打卡数、真实礼物、已领取/锁定状态与贴纸；不显示调试样例数据；无发放/打卡计算由客户端自行判定</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="reward-04 花式欢迎 正式欢迎；打卡/贴纸/蓝图尚在加载 进入并等待超过 650ms（或预览 2500ms） 加载期间不把未加载当 0、不显示样例；预算到期后安全降级且不崩溃；资源完成下载后使用同月真实数据，不混入其他月份">
+<h3><code>REWARD-04</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>正式欢迎；打卡/贴纸/蓝图尚在加载</div></div>
+<div class="row"><b>操作步骤</b><div>进入并等待超过 650ms（或预览 2500ms）</div></div>
+<div class="row"><b>预期结果</b><div>加载期间不把未加载当 0、不显示样例；预算到期后安全降级且不崩溃；资源完成下载后使用同月真实数据，不混入其他月份</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-05 花式欢迎 五套场景（d5/d9/d14/d20/d30） 逐套观察动画、礼物、提示音与配音 各套 intro 只播一次→idle 循环等待；目标日礼物按对应时序出现/放大；反馈点击后只播一次；d9 礼盒由第 94 帧事件启动，第 5 帧音效只响一次；无素材示例金币">
+<h3><code>REWARD-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>五套场景（D5/D9/D14/D20/D30）</div></div>
+<div class="row"><b>操作步骤</b><div>逐套观察动画、礼物、提示音与配音</div></div>
+<div class="row"><b>预期结果</b><div>各套 intro 只播一次→idle 循环等待；目标日礼物按对应时序出现/放大；反馈点击后只播一次；D9 礼盒由第 94 帧事件启动，第 5 帧音效只响一次；无素材示例金币</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-06 花式欢迎 当月天数 28/29/30/31；部分日期无奖励；已领取日期存在 查看整条轨道与进度线 每天占一格、每屏 5 天，末尾始终为真实月末；无奖励日保留格位但隐藏礼物/徽章/“x个”；已领取与未解锁保留；进度按真实累计数对齐，如 d14 填至真实格位">
+<h3><code>REWARD-06</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>当月天数 28/29/30/31；部分日期无奖励；已领取日期存在</div></div>
+<div class="row"><b>操作步骤</b><div>查看整条轨道与进度线</div></div>
+<div class="row"><b>预期结果</b><div>每天占一格、每屏 5 天，末尾始终为真实月末；无奖励日保留格位但隐藏礼物/徽章/“X个”；已领取与未解锁保留；进度按真实累计数对齐，如 D14 填至真实格位</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-07 花式欢迎 d5、d9、d20 横屏与竖屏；全勤 d30 且当月有/无奖励 逐套观察轨道、米兔、礼盒、飞碟 轨道按 spine 事件锚定连续滑到目标，不先跳后滑；d5 蓄力后随彩虹跳移动；d9 与 ui 同步；d20 横屏滑板随 ui 30–80 帧、竖屏原时序；目标缺失时按文档中心/前一格停靠">
+<h3><code>REWARD-07</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>D5、D9、D20 横屏与竖屏；全勤 D30 且当月有/无奖励</div></div>
+<div class="row"><b>操作步骤</b><div>逐套观察轨道、米兔、礼盒、飞碟</div></div>
+<div class="row"><b>预期结果</b><div>轨道按 Spine 事件锚定连续滑到目标，不先跳后滑；D5 蓄力后随彩虹跳移动；D9 与 UI 同步；D20 横屏滑板随 UI 30–80 帧、竖屏原时序；目标缺失时按文档中心/前一格停靠</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="reward-08 花式欢迎 深浅两层波浪启用；配置配色存在/缺失/非法；无进度数据 播放并切换月份/资源更新 波浪随打卡轨道等速向左、同步起停；无进度不显示底板；配色来自当月 -6 配置，缺失或非法使用默认；月边界不混用其他主题">
+<h3><code>REWARD-08</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>深浅两层波浪启用；配置配色存在/缺失/非法；无进度数据</div></div>
+<div class="row"><b>操作步骤</b><div>播放并切换月份/资源更新</div></div>
+<div class="row"><b>预期结果</b><div>波浪随打卡轨道等速向左、同步起停；无进度不显示底板；配色来自当月 -6 配置，缺失或非法使用默认；月边界不混用其他主题</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-09 花式欢迎 介绍结束进入待机时查看按钮 查看“去打卡”按钮；修改 -6 的 checkinbutton 颜色 按钮在米兔循环等待时出现；背景色/文字色读取当月可选配置，单字段缺失或非法分别回退设计默认">
+<h3><code>REWARD-09</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>介绍结束进入待机时查看按钮</div></div>
+<div class="row"><b>操作步骤</b><div>查看“去打卡”按钮；修改 -6 的 checkInButton 颜色</div></div>
+<div class="row"><b>预期结果</b><div>按钮在米兔循环等待时出现；背景色/文字色读取当月可选配置，单字段缺失或非法分别回退设计默认</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-10 花式欢迎 待机时点击“去打卡” 观察按钮/反馈/配音/跳转 按钮先收起；播放一次对应鼓励动作及配音；动作与音频收尾后（最多等待音频短尾/1.2 秒兜底）用 dailies 替换当前欢迎路由；不能提前截断人声">
+<h3><code>REWARD-10</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>待机时点击“去打卡”</div></div>
+<div class="row"><b>操作步骤</b><div>观察按钮/反馈/配音/跳转</div></div>
+<div class="row"><b>预期结果</b><div>按钮先收起；播放一次对应鼓励动作及配音；动作与音频收尾后（最多等待音频短尾/1.2 秒兜底）用 dailies 替换当前欢迎路由；不能提前截断人声</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-11 花式欢迎 欢迎/反馈播放中 点跳过、系统返回、切后台；或反馈中再点跳过 只退出欢迎，不进入 dailies；反馈中跳过关闭后即使收到迟到的音频结束回调也不再跳转；音频/监听/定时器清理干净">
+<h3><code>REWARD-11</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>欢迎/反馈播放中</div></div>
+<div class="row"><b>操作步骤</b><div>点跳过、系统返回、切后台；或反馈中再点跳过</div></div>
+<div class="row"><b>预期结果</b><div>只退出欢迎，不进入 dailies；反馈中跳过关闭后即使收到迟到的音频结束回调也不再跳转；音频/监听/定时器清理干净</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="reward-12 花式欢迎 资源缺失、帧事件丢失或旧资源缺少轨道事件 分别进入正式欢迎/预览 缺失必要资源时退出且不写曝光；旧资源缺帧事件可静态展示/走兼容但不卡住；15 秒兜底可退出；既无有效奖励资源时直接退出不写曝光">
+<h3><code>REWARD-12</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源缺失、帧事件丢失或旧资源缺少轨道事件</div></div>
+<div class="row"><b>操作步骤</b><div>分别进入正式欢迎/预览</div></div>
+<div class="row"><b>预期结果</b><div>缺失必要资源时退出且不写曝光；旧资源缺帧事件可静态展示/走兼容但不卡住；15 秒兜底可退出；既无有效奖励资源时直接退出不写曝光</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="reward-13 花式欢迎 android 低端机；ios；横竖屏与安全区 播放并触发系统栏/窗口变化 android 以实际弹窗 onlayout 尺寸挂载 spine，系统栏指标变化不重建/不重播；真实窗口尺寸变化按设计结束；底部按钮避开安全区；横屏为米兔/飞碟留足空间">
+<h3><code>REWARD-13</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>Android 低端机；iOS；横竖屏与安全区</div></div>
+<div class="row"><b>操作步骤</b><div>播放并触发系统栏/窗口变化</div></div>
+<div class="row"><b>预期结果</b><div>Android 以实际弹窗 onLayout 尺寸挂载 Spine，系统栏指标变化不重建/不重播；真实窗口尺寸变化按设计结束；底部按钮避开安全区；横屏为米兔/飞碟留足空间</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="reward-14 花式欢迎 首页竖屏/横屏开发包 检查“奖励预览”入口并进入；再在非 dev 包/测试模式检查 仅 __dev__ 显示入口；预览用真实首页作背景、只模拟差一枚的真实当月奖品，不扫描导入目录；不写曝光、不打卡、不发奖/领取；退出不污染真实状态">
+<h3><code>REWARD-14</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>首页竖屏/横屏开发包</div></div>
+<div class="row"><b>操作步骤</b><div>检查“奖励预览”入口并进入；再在非 DEV 包/测试模式检查</div></div>
+<div class="row"><b>预期结果</b><div>仅 __DEV__ 显示入口；预览用真实首页作背景、只模拟差一枚的真实当月奖品，不扫描导入目录；不写曝光、不打卡、不发奖/领取；退出不污染真实状态</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="reward-15 花式欢迎 原通用 spine 预览入口 进入原预览 原前三次欢迎和导入目录仍可用；奖励模式仅展示五个奖励场景，二者互不破坏">
+<h3><code>REWARD-15</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>原通用 Spine 预览入口</div></div>
+<div class="row"><b>操作步骤</b><div>进入原预览</div></div>
+<div class="row"><b>预期结果</b><div>原前三次欢迎和导入目录仍可用；奖励模式仅展示五个奖励场景，二者互不破坏</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P2" data-text="reward-16 花式欢迎 资源打包检查 核对新包资源 新包使用合并后的 ip-eurekka-3 奖励动作/音频与 welcome-reward-gift lottie/图片，不保留独立重复骨架；仅更新 js 时如未更新包内资源需能识别缺失并安全退出">
+<h3><code>REWARD-16</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源打包检查</div></div>
+<div class="row"><b>操作步骤</b><div>核对新包资源</div></div>
+<div class="row"><b>预期结果</b><div>新包使用合并后的 IP-Eurekka-3 奖励动作/音频与 welcome-reward-gift Lottie/图片，不保留独立重复骨架；仅更新 JS 时如未更新包内资源需能识别缺失并安全退出</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<h2 id="m-3" style="margin-top:18px">VIP庆祝动画</h2><div class="meta">13 条</div>
+<article class="case" data-pri="P0" data-text="vip-01 vip庆祝动画 新原生包；此前不渲染 vip 动画的 android/ios 机型与低端机 从首次付费/礼物入口进入完整紫页流程，逐页观察 8 个阶段均有画面：欢迎、课程、内容、福利、老师待定/成功、起名、ready；无黑屏、白屏、纯透明、裁切或掉落">
+<h3><code>VIP-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>新原生包；此前不渲染 VIP 动画的 Android/iOS 机型与低端机</div></div>
+<div class="row"><b>操作步骤</b><div>从首次付费/礼物入口进入完整紫页流程，逐页观察</div></div>
+<div class="row"><b>预期结果</b><div>8 个阶段均有画面：欢迎、课程、内容、福利、老师待定/成功、起名、ready；无黑屏、白屏、纯透明、裁切或掉落</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-02 vip庆祝动画 手机竖屏与平板横屏 逐页查看课程/内容/福利/老师阶段的背景、人物、图表、箭头并停留至少 2 个循环 背景按页面裁剪后构图正确；课程/老师背景停在入场末帧，角色持续循环；内容和福利动态背景正常；点击下一步按左滑路径退场">
+<h3><code>VIP-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>手机竖屏与平板横屏</div></div>
+<div class="row"><b>操作步骤</b><div>逐页查看课程/内容/福利/老师阶段的背景、人物、图表、箭头并停留至少 2 个循环</div></div>
+<div class="row"><b>预期结果</b><div>背景按页面裁剪后构图正确；课程/老师背景停在入场末帧，角色持续循环；内容和福利动态背景正常；点击下一步按左滑路径退场</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-03 vip庆祝动画 进入起名阶段，弹出/收起键盘 点击系统输入法“完成”、页面确认按钮、快速切换前后台；观察控件 橙色/白色页面底色正确、控件不被键盘遮住；完成键仅收键盘不保存；页面确认才保存昵称并推进；无 0×0 容器或裁切；迟到测量不移动页面">
+<h3><code>VIP-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>进入起名阶段，弹出/收起键盘</div></div>
+<div class="row"><b>操作步骤</b><div>点击系统输入法“完成”、页面确认按钮、快速切换前后台；观察控件</div></div>
+<div class="row"><b>预期结果</b><div>橙色/白色页面底色正确、控件不被键盘遮住；完成键仅收键盘不保存；页面确认才保存昵称并推进；无 0×0 容器或裁切；迟到测量不移动页面</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-04 vip庆祝动画 进入 ready 滑板阶段 观察入场、待机、点击马上开启后的开幕/退场 ready-enter、ready、curtain 三层顺序正确；米兔与开幕都完成后才完成；退场 rn 底色透明，幕布揭开无空白长尾；只用一个 home">
+<h3><code>VIP-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>进入 ready 滑板阶段</div></div>
+<div class="row"><b>操作步骤</b><div>观察入场、待机、点击马上开启后的开幕/退场</div></div>
+<div class="row"><b>预期结果</b><div>ready-enter、ready、curtain 三层顺序正确；米兔与开幕都完成后才完成；退场 RN 底色透明，幕布揭开无空白长尾；只用一个 Home</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-05 vip庆祝动画 ios 与 android；打开/关闭系统声音设置 进入每个阶段及融合新手引导开场，观察字幕与旁白时间 字幕/旁白不早于首帧；使用原生首帧 token 补偿已推进毫秒；当前/下一页音频预加载；静音或退出取消/释放，无重复旁白、无叠播">
+<h3><code>VIP-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>iOS 与 Android；打开/关闭系统声音设置</div></div>
+<div class="row"><b>操作步骤</b><div>进入每个阶段及融合新手引导开场，观察字幕与旁白时间</div></div>
+<div class="row"><b>预期结果</b><div>字幕/旁白不早于首帧；使用原生首帧 token 补偿已推进毫秒；当前/下一页音频预加载；静音或退出取消/释放，无重复旁白、无叠播</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="vip-06 vip庆祝动画 模拟旧安装包无 vipplaybacktoken 原生能力 进入 vip 流程并推进 自动走兼容回退，不等待永不返回的事件；可正常完成退出，不阻塞、不重复标记">
+<h3><code>VIP-06</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>模拟旧安装包无 vipPlaybackToken 原生能力</div></div>
+<div class="row"><b>操作步骤</b><div>进入 VIP 流程并推进</div></div>
+<div class="row"><b>预期结果</b><div>自动走兼容回退，不等待永不返回的事件；可正常完成退出，不阻塞、不重复标记</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-07 vip庆祝动画 独立紫页从开始完整走到结束 观察 purple marker 请求时机与结果 只在最终退场正常完成后上报一次 purple；加载、进入页面、中途退出、取消完成都不上报；等待请求结束（失败也放行）后再关闭，避免早退重复弹页">
+<h3><code>VIP-07</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>独立紫页从开始完整走到结束</div></div>
+<div class="row"><b>操作步骤</b><div>观察 PURPLE marker 请求时机与结果</div></div>
+<div class="row"><b>预期结果</b><div>只在最终退场正常完成后上报一次 PURPLE；加载、进入页面、中途退出、取消完成都不上报；等待请求结束（失败也放行）后再关闭，避免早退重复弹页</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-08 vip庆祝动画 新用户融合引导命中 purple 从开放 vip 开场→问答→起名→规划→福利→滑板→揭幕 共用同一首页下层与透明弹层；退出只关闭弹层、保留同一 main；福利/滑板期间回前台不弹每日 welcome；homepageenter/引导语音等 main 真正聚焦后才执行">
+<h3><code>VIP-08</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>新用户融合引导命中 PURPLE</div></div>
+<div class="row"><b>操作步骤</b><div>从开放 VIP 开场→问答→起名→规划→福利→滑板→揭幕</div></div>
+<div class="row"><b>预期结果</b><div>共用同一首页下层与透明弹层；退出只关闭弹层、保留同一 Main；福利/滑板期间回前台不弹每日 Welcome；HomePageEnter/引导语音等 Main 真正聚焦后才执行</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="vip-09 vip庆祝动画 老师已添加/未添加；初始状态查询慢、失败、成功 进入老师阶段，另测跳微信后返回、取消小程序确认、连续点去添加 已添加直接 teachersuccess，不展示 pending；初始查询未完成时隐藏未添加页并最多等 6 秒；失败回待定；返回后轮询 6 秒且后台暂停计预算；取消跳转不启动轮询；重复点击只拉起一次">
+<h3><code>VIP-09</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>老师已添加/未添加；初始状态查询慢、失败、成功</div></div>
+<div class="row"><b>操作步骤</b><div>进入老师阶段，另测跳微信后返回、取消小程序确认、连续点去添加</div></div>
+<div class="row"><b>预期结果</b><div>已添加直接 teacherSuccess，不展示 pending；初始查询未完成时隐藏未添加页并最多等 6 秒；失败回待定；返回后轮询 6 秒且后台暂停计预算；取消跳转不启动轮询；重复点击只拉起一次</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="vip-10 vip庆祝动画 开发包 home 预览入口；非 dev 或 devpreview=false 点击“vip动画”预览，中途退出，再查看账号与 marker；在正式包检查入口 仅 __dev__ 可预览；示例昵称/期限/二维码不写账号、不写 purple；任意阶段可退出；非 dev 即使传 devpreview 也不生效且首页无入口">
+<h3><code>VIP-10</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>开发包 home 预览入口；非 DEV 或 devPreview=false</div></div>
+<div class="row"><b>操作步骤</b><div>点击“VIP动画”预览，中途退出，再查看账号与 marker；在正式包检查入口</div></div>
+<div class="row"><b>预期结果</b><div>仅 __DEV__ 可预览；示例昵称/期限/二维码不写账号、不写 PURPLE；任意阶段可退出；非 DEV 即使传 devPreview 也不生效且首页无入口</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="vip-11 vip庆祝动画 播放中触发 resize、旋转、后台恢复、页面卸载 检查是否重播/误完成/迟到回调 隐藏层和旧回调被隔离；resize 后恢复静态画布不重播；旧 player 回调不影响新阶段；卸载后不再完成或关闭其他路由">
+<h3><code>VIP-11</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>播放中触发 resize、旋转、后台恢复、页面卸载</div></div>
+<div class="row"><b>操作步骤</b><div>检查是否重播/误完成/迟到回调</div></div>
+<div class="row"><b>预期结果</b><div>隐藏层和旧回调被隔离；resize 后恢复静态画布不重播；旧 player 回调不影响新阶段；卸载后不再完成或关闭其他路由</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="vip-12 vip庆祝动画 android 正常独立紫页 vs 开发预览 按物理返回键 正常紫页拦截返回键；开发预览允许退出；ios 侧滑/返回沿用原路由规则">
+<h3><code>VIP-12</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>Android 正常独立紫页 vs 开发预览</div></div>
+<div class="row"><b>操作步骤</b><div>按物理返回键</div></div>
+<div class="row"><b>预期结果</b><div>正常紫页拦截返回键；开发预览允许退出；iOS 侧滑/返回沿用原路由规则</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P2" data-text="vip-13 vip庆祝动画 旧版本 10.5.3 及之前（兼容回归，如可测） 完成 vipcelebration 仍使用旧完成 marker 无参数路径；新版本则用 purple；互不混用">
+<h3><code>VIP-13</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件与场景</b><div>旧版本 10.5.3 及之前（兼容回归，如可测）</div></div>
+<div class="row"><b>操作步骤</b><div>完成 VipCelebration</div></div>
+<div class="row"><b>预期结果</b><div>仍使用旧完成 marker 无参数路径；新版本则用 PURPLE；互不混用</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<h2 id="m-4" style="margin-top:18px">支付后黄紫页</h2><div class="meta">18 条</div>
+<article class="case" data-pri="P0" data-text="pay-01 支付后黄紫页 10.5.7 原生/内置 business 包 + 新 h5；端内付费页支付成功 观察 h5 loading、webview 关闭、usergroup 刷新与决策请求 h5 不自行 location.replace，显示支付成功准备中；app 只关闭当前支付 commonweb，强制刷新分组（最多 1.5s，不阻塞）后请求决策（最多 6s）；不误关上层页面">
+<h3><code>PAY-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>10.5.7 原生/内置 business 包 + 新 H5；端内付费页支付成功</div></div>
+<div class="row"><b>操作步骤</b><div>观察 H5 loading、WebView 关闭、userGroup 刷新与决策请求</div></div>
+<div class="row"><b>预期结果</b><div>H5 不自行 location.replace，显示支付成功准备中；App 只关闭当前支付 CommonWeb，强制刷新分组（最多 1.5s，不阻塞）后请求决策（最多 6s）；不误关上层页面</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-02 支付后黄紫页 决策 experiment_shown + yellow 支付成功 关闭支付页后只展示 h5 黄页，url 带 confirm_pages_v2=1；h5 发送 confirmpagepresented yellow 后才确认曝光一次；关闭时写 yellow marker 一次，不接紫页">
+<h3><code>PAY-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策 experiment_shown + YELLOW</div></div>
+<div class="row"><b>操作步骤</b><div>支付成功</div></div>
+<div class="row"><b>预期结果</b><div>关闭支付页后只展示 H5 黄页，URL 带 confirm_pages_v2=1；H5 发送 confirmPagePresented YELLOW 后才确认曝光一次；关闭时写 YELLOW marker 一次，不接紫页</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-03 支付后黄紫页 决策 experiment_shown + purple 支付成功并完整走完紫页 只展示原生 vipcelebration；purple marker 仅在最终正常退场完成后写一次；不展示黄页、不写 yellow">
+<h3><code>PAY-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策 experiment_shown + PURPLE</div></div>
+<div class="row"><b>操作步骤</b><div>支付成功并完整走完紫页</div></div>
+<div class="row"><b>预期结果</b><div>只展示原生 VipCelebration；PURPLE marker 仅在最终正常退场完成后写一次；不展示黄页、不写 YELLOW</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-04 支付后黄紫页 决策 existing_v2_shown + purple 支付成功 走紫页并写 purple 一次；不重复查询/打开第二页；原业务回调在完成后恢复">
+<h3><code>PAY-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策 existing_v2_shown + PURPLE</div></div>
+<div class="row"><b>操作步骤</b><div>支付成功</div></div>
+<div class="row"><b>预期结果</b><div>走紫页并写 PURPLE 一次；不重复查询/打开第二页；原业务回调在完成后恢复</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-05 支付后黄紫页 决策 legacy_fallback_shown + yellow（续费/复购回退人群） 支付成功 展示旧版黄页，不带 confirm_pages_v2=1；按旧 marker 流程写入，不写 v2 marker；页面内容就绪/关闭时序正确">
+<h3><code>PAY-05</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策 legacy_fallback_shown + YELLOW（续费/复购回退人群）</div></div>
+<div class="row"><b>操作步骤</b><div>支付成功</div></div>
+<div class="row"><b>预期结果</b><div>展示旧版黄页，不带 confirm_pages_v2=1；按旧 marker 流程写入，不写 v2 marker；页面内容就绪/关闭时序正确</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-06 支付后黄紫页 决策 suppressed（不再展示，不是错误） 支付成功 不展示黄页/紫页、不写任何 marker；回到 main home；继续原支付业务回调一次；不报 fallback 错误">
+<h3><code>PAY-06</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策 suppressed（不再展示，不是错误）</div></div>
+<div class="row"><b>操作步骤</b><div>支付成功</div></div>
+<div class="row"><b>预期结果</b><div>不展示黄页/紫页、不写任何 marker；回到 Main Home；继续原支付业务回调一次；不报 fallback 错误</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-07 支付后黄紫页 决策 error、null、缺失/未知 decision_outcome、缺失 page_variant、outcome 与 variant 不一致 逐项支付成功 全部兜底打开旧版黄页（非 v2）；上报 confirm_page_bridge_fallback 对应 reason（decision_error/unknown_outcome/missing_variant/variant_outcome_mismatch），只兜底一次">
+<h3><code>PAY-07</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策 error、null、缺失/未知 decision_outcome、缺失 page_variant、outcome 与 variant 不一致</div></div>
+<div class="row"><b>操作步骤</b><div>逐项支付成功</div></div>
+<div class="row"><b>预期结果</b><div>全部兜底打开旧版黄页（非 v2）；上报 confirm_page_bridge_fallback 对应 reason（decision_error/unknown_outcome/missing_variant/variant_outcome_mismatch），只兜底一次</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-08 支付后黄紫页 决策接口超过 6 秒；分组刷新超过 1.5 秒 模拟超时并让迟到决策成功 分组刷新超时不阻止继续查询；决策 6 秒超时后立即兜底旧黄页并上报 timeout；迟到结果被忽略，不换页、不重复关闭">
+<h3><code>PAY-08</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策接口超过 6 秒；分组刷新超过 1.5 秒</div></div>
+<div class="row"><b>操作步骤</b><div>模拟超时并让迟到决策成功</div></div>
+<div class="row"><b>预期结果</b><div>分组刷新超时不阻止继续查询；决策 6 秒超时后立即兜底旧黄页并上报 timeout；迟到结果被忽略，不换页、不重复关闭</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-09 支付后黄紫页 新 h5 + 10.5.6 及以下；旧 h5 + 10.5.7；新 h5 bridge 8 秒无响应 分别完成支付 旧 app 走 h5 原 location.replace；旧 h5 走原落地页/旧 marker；新 app+h5 但 bridge 无响应时 h5 8 秒后关闭 loading、上报 bridge_timeout 并跳旧黄页；无永久 loading">
+<h3><code>PAY-09</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>新 H5 + 10.5.6 及以下；旧 H5 + 10.5.7；新 H5 bridge 8 秒无响应</div></div>
+<div class="row"><b>操作步骤</b><div>分别完成支付</div></div>
+<div class="row"><b>预期结果</b><div>旧 App 走 H5 原 location.replace；旧 H5 走原落地页/旧 marker；新 App+H5 但 bridge 无响应时 H5 8 秒后关闭 loading、上报 bridge_timeout 并跳旧黄页；无永久 loading</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-10 支付后黄紫页 同一 transactionid 连续/并发收到多次回调，直至紫页结束 重复发送回调 同一会话/账号/路由下合并为同一工作，不重复展示或重复回调；不同 webview 或不同订单不误复用">
+<h3><code>PAY-10</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>同一 transactionId 连续/并发收到多次回调，直至紫页结束</div></div>
+<div class="row"><b>操作步骤</b><div>重复发送回调</div></div>
+<div class="row"><b>预期结果</b><div>同一会话/账号/路由下合并为同一工作，不重复展示或重复回调；不同 WebView 或不同订单不误复用</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-11 支付后黄紫页 决策/分组刷新期间切换账号、退出登录、跳转其他页面或切孩子 等待返回 当前身份/路由失效后丢弃结果，不展示、不给错误账号回调、不关闭别的页面；若已在紫页则关闭后不恢复另一账号业务">
+<h3><code>PAY-11</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>决策/分组刷新期间切换账号、退出登录、跳转其他页面或切孩子</div></div>
+<div class="row"><b>操作步骤</b><div>等待返回</div></div>
+<div class="row"><b>预期结果</b><div>当前身份/路由失效后丢弃结果，不展示、不给错误账号回调、不关闭别的页面；若已在紫页则关闭后不恢复另一账号业务</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-12 支付后黄紫页 导航未真正移除支付 webview；或确认页展示失败/被拦截 触发支付 bridge 导航 goback 后仍停留原页则拒绝交接，不展示、不记曝光、不悬挂 coordinator；展示失败不调用成功/曝光，清理状态并返回可继续结果">
+<h3><code>PAY-12</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>导航未真正移除支付 WebView；或确认页展示失败/被拦截</div></div>
+<div class="row"><b>操作步骤</b><div>触发支付 bridge</div></div>
+<div class="row"><b>预期结果</b><div>导航 goBack 后仍停留原页则拒绝交接，不展示、不记曝光、不悬挂 coordinator；展示失败不调用成功/曝光，清理状态并返回可继续结果</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="pay-13 支付后黄紫页 首页首次进入与兑换码成功入口（10.5.4+） 分别触发确认页，覆盖 yellow/purple/空/失败 仍通过统一 confirmation provider 只展示一个匹配页面；传 source=first_home_enter / activation_code_success；关闭后不串联第二页；账号/路由变化丢弃">
+<h3><code>PAY-13</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>首页首次进入与兑换码成功入口（10.5.4+）</div></div>
+<div class="row"><b>操作步骤</b><div>分别触发确认页，覆盖 YELLOW/PURPLE/空/失败</div></div>
+<div class="row"><b>预期结果</b><div>仍通过统一 Confirmation Provider 只展示一个匹配页面；传 source=first_home_enter / activation_code_success；关闭后不串联第二页；账号/路由变化丢弃</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-14 支付后黄紫页 兑换码成功；新版服务端返回 purchaseconfirmpresent 但 decision suppressed/error 兑换成功观察页面、vip 状态、marker 新流程不被旧布尔值拦截或重复触发，按独立决策展示/静默；vip/用户组仍刷新；suppressed 无页无 marker，error 旧黄页兜底">
+<h3><code>PAY-14</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>兑换码成功；新版服务端返回 purchaseConfirmPresent 但 decision suppressed/error</div></div>
+<div class="row"><b>操作步骤</b><div>兑换成功观察页面、VIP 状态、marker</div></div>
+<div class="row"><b>预期结果</b><div>新流程不被旧布尔值拦截或重复触发，按独立决策展示/静默；VIP/用户组仍刷新；suppressed 无页无 marker，error 旧黄页兜底</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-15 支付后黄紫页 支付成功链路完成或静默后返回首页 观察是否重复确认页/付费引导视频 不触发 autopopup purchasesuccess 生命周期，不重复弹确认页；付费引导视频保持原节流，本次未重新评估属已知取舍，不报缺陷">
+<h3><code>PAY-15</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>支付成功链路完成或静默后返回首页</div></div>
+<div class="row"><b>操作步骤</b><div>观察是否重复确认页/付费引导视频</div></div>
+<div class="row"><b>预期结果</b><div>不触发 autoPopup purchaseSuccess 生命周期，不重复弹确认页；付费引导视频保持原节流，本次未重新评估属已知取舍，不报缺陷</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-16 支付后黄紫页 抓包/日志检查 支付成功触发决策接口 请求变量包含 source=h5_pay_success、transaction_id；强制查询不被 apollo 去重；payment/decision 可由 transaction_id 关联；后续旧触发参数缺失时旧版本查询形状不变">
+<h3><code>PAY-16</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>抓包/日志检查</div></div>
+<div class="row"><b>操作步骤</b><div>支付成功触发决策接口</div></div>
+<div class="row"><b>预期结果</b><div>请求变量包含 source=h5_pay_success、transaction_id；强制查询不被 Apollo 去重；payment/decision 可由 transaction_id 关联；后续旧触发参数缺失时旧版本查询形状不变</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="pay-17 支付后黄紫页 h5 支付页若包含 commonweb 内嵌套/多 callbackid 触发支付成功后又有其他 h5 回调 回调只回灌原支付 webview；关闭后不同 webview 同 callback id 不被误回；原业务 callback 在原页面关闭后正确执行一次">
+<h3><code>PAY-17</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>H5 支付页若包含 CommonWeb 内嵌套/多 callbackId</div></div>
+<div class="row"><b>操作步骤</b><div>触发支付成功后又有其他 H5 回调</div></div>
+<div class="row"><b>预期结果</b><div>回调只回灌原支付 WebView；关闭后不同 WebView 同 callback id 不被误回；原业务 callback 在原页面关闭后正确执行一次</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P2" data-text="pay-18 支付后黄紫页 payment 事件与 fallback 埋点 核对数据上报 confirm_page_bridge_fallback 字段含 reason、transaction_id、source，app fallback 带 decisionoutcome；支付成功/实验/legacy 数据可解释；支付数据不混入旧确认页曝光">
+<h3><code>PAY-18</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件与场景</b><div>payment 事件与 fallback 埋点</div></div>
+<div class="row"><b>操作步骤</b><div>核对数据上报</div></div>
+<div class="row"><b>预期结果</b><div>confirm_page_bridge_fallback 字段含 reason、transaction_id、source，App fallback 带 decisionOutcome；支付成功/实验/legacy 数据可解释；支付数据不混入旧确认页曝光</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<h2 id="m-5" style="margin-top:18px">社交分组埋点</h2><div class="meta">3 条</div>
+<article class="case" data-pri="P1" data-text="social-an-01 社交分组埋点 10.5.7 包；运营弹窗已标记 render_mode=social_team_arrange_intro；当月 lottie 已加载并进入待机 点击动画画面中的加入小队区域 先按原运营弹窗口径上报点击：`{popup_type}_{popup_subtype}（{id}）_{背景图按钮文案，缺省 ok}`，再打开原 socialteamarrange；只上报一次，不进入重复跳转">
+<h3><code>SOCIAL-AN-01</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>10.5.7 包；运营弹窗已标记 render_mode=social_team_arrange_intro；当月 Lottie 已加载并进入待机</div></div>
+<div class="row"><b>操作步骤</b><div>点击动画画面中的加入小队区域</div></div>
+<div class="row"><b>预期结果</b><div>先按原运营弹窗口径上报点击：`{popup_type}_{popup_subtype}（{id}）_{背景图按钮文案，缺省 OK}`，再打开原 SocialTeamArrange；只上报一次，不进入重复跳转</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="social-an-02 社交分组埋点 同上，处于 lottie 分组邀请待机状态 点击或按返回关闭邀请 上报 close_{popup_type}_{popup_subtype}，eventdetail 为弹窗 id；只关闭不调用分组；下一次同一弹窗仍按原 popup_id 计数">
+<h3><code>SOCIAL-AN-02</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>同上，处于 Lottie 分组邀请待机状态</div></div>
+<div class="row"><b>操作步骤</b><div>点击或按返回关闭邀请</div></div>
+<div class="row"><b>预期结果</b><div>上报 Close_{popup_type}_{popup_subtype}，eventDetail 为弹窗 id；只关闭不调用分组；下一次同一弹窗仍按原 popup_id 计数</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P2" data-text="social-an-03 社交分组埋点 当月无 lottie 配置、贴图缺失或原生加载失败，回退为原静态 activity 刷新静态图，点击或关闭 静态图仍走原 activity 的点击/关闭埋点，不重复上报 lottie 专用事件；画面与行为与 10.5.6 一致">
+<h3><code>SOCIAL-AN-03</code><span class="chip p2">P2</span></h3>
+<div class="row"><b>前置条件与场景</b><div>当月无 Lottie 配置、贴图缺失或原生加载失败，回退为原静态 Activity</div></div>
+<div class="row"><b>操作步骤</b><div>刷新静态图，点击或关闭</div></div>
+<div class="row"><b>预期结果</b><div>静态图仍走原 Activity 的点击/关闭埋点，不重复上报 Lottie 专用事件；画面与行为与 10.5.6 一致</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<h2 id="m-6" style="margin-top:18px">构建与联动</h2><div class="meta">5 条</div>
+<article class="case" data-pri="P0" data-text="build-7-01 构建与联动 包含本次全部改动的 ios/android 10.5.7 完整安装包 安装并执行冷启动冒烟：付费米兔、开屏视频、今天目标欢迎、vip 庆典、支付成功确认页 全部功能可进入；无启动崩溃、黑屏或资源缺失；包版本为 10.5.7；确认包内含 lottie 首帧补丁与新增资源">
+<h3><code>BUILD-7-01</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>包含本次全部改动的 iOS/Android 10.5.7 完整安装包</div></div>
+<div class="row"><b>操作步骤</b><div>安装并执行冷启动冒烟：付费米兔、开屏视频、今天目标欢迎、VIP 庆典、支付成功确认页</div></div>
+<div class="row"><b>预期结果</b><div>全部功能可进入；无启动崩溃、黑屏或资源缺失；包版本为 10.5.7；确认包内含 Lottie 首帧补丁与新增资源</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="build-7-02 构建与联动 android/ios 原生包 尝试仅用 js 热更新与完整重打包分别对比 vip 音画、欢迎资源和开屏视频 仅热更新不能补齐原生 lottie 首帧能力和包内新资源；完整包才应通过。确认构建产物带新 ip-eurekka-3、欢迎礼物 lottie/音频及资源 3170 配置">
+<h3><code>BUILD-7-02</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>Android/iOS 原生包</div></div>
+<div class="row"><b>操作步骤</b><div>尝试仅用 JS 热更新与完整重打包分别对比 VIP 音画、欢迎资源和开屏视频</div></div>
+<div class="row"><b>预期结果</b><div>仅热更新不能补齐原生 Lottie 首帧能力和包内新资源；完整包才应通过。确认构建产物带新 IP-Eurekka-3、欢迎礼物 Lottie/音频及资源 3170 配置</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="build-7-03 构建与联动 折叠屏三个提交 585e7fb11be、bc97b8c23d2、3711afe5fe5 已被 e13e9f53aeb 回滚 检查最终包在普通手机/折叠屏进入单元介绍、课程预览、练习分类、登录、首页阅读 行为与 10.5.6 基线一致；最终差异中没有折叠屏新模块、窗口隔离、专属脚本或 expo-geetest-onelogin patch。不要按折叠屏新功能验收">
+<h3><code>BUILD-7-03</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>折叠屏三个提交 585e7fb11be、bc97b8c23d2、3711afe5fe5 已被 e13e9f53aeb 回滚</div></div>
+<div class="row"><b>操作步骤</b><div>检查最终包在普通手机/折叠屏进入单元介绍、课程预览、练习分类、登录、首页阅读</div></div>
+<div class="row"><b>预期结果</b><div>行为与 10.5.6 基线一致；最终差异中没有折叠屏新模块、窗口隔离、专属脚本或 expo-geetest-onelogin patch。不要按折叠屏新功能验收</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P0" data-text="build-7-04 构建与联动 支付 h5（fun_web）与 10.5.7 app 联合发布 核对 h5 支付成功 bridge、决策落地页及 app 版本；覆盖新/旧 h5 组合 h5 已包含 presentpurchaseconfirmpageafterpayment 与 8 秒兜底；推荐发布顺序为服务端 → app 10.5.7 → h5；旧 h5/旧 app 均仍可走旧流程">
+<h3><code>BUILD-7-04</code><span class="chip p0">P0</span></h3>
+<div class="row"><b>前置条件与场景</b><div>支付 H5（fun_web）与 10.5.7 App 联合发布</div></div>
+<div class="row"><b>操作步骤</b><div>核对 H5 支付成功 bridge、决策落地页及 App 版本；覆盖新/旧 H5 组合</div></div>
+<div class="row"><b>预期结果</b><div>H5 已包含 presentPurchaseConfirmPageAfterPayment 与 8 秒兜底；推荐发布顺序为服务端 → App 10.5.7 → H5；旧 H5/旧 App 均仍可走旧流程</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+<article class="case" data-pri="P1" data-text="build-7-05 构建与联动 资源发布：资源 3170 与 -6 配置 核对 animations.json 五个奖励 id、resource_3170.json 外层版本/min_app_version/max_app_version、当月进度波浪配色 317004–317008 正确映射到 d5/9/14/20/30，包内与可下载资源版本一致；非兼容客户端不会收到不支持的资源。缺少资源时不虚构奖品、不白屏">
+<h3><code>BUILD-7-05</code><span class="chip p1">P1</span></h3>
+<div class="row"><b>前置条件与场景</b><div>资源发布：资源 3170 与 -6 配置</div></div>
+<div class="row"><b>操作步骤</b><div>核对 animations.json 五个奖励 ID、resource_3170.json 外层版本/min_app_version/max_app_version、当月进度波浪配色</div></div>
+<div class="row"><b>预期结果</b><div>317004–317008 正确映射到 D5/9/14/20/30，包内与可下载资源版本一致；非兼容客户端不会收到不支持的资源。缺少资源时不虚构奖品、不白屏</div></div>
+<div class="row"><b>执行结果</b><div>未执行</div></div>
+</article>
+</div></div></main><script>var q=document.getElementById("q"),p=document.getElementById("p");function f(){var k=q.value.toLowerCase(),v=p.value;document.querySelectorAll(".case").forEach(function(el){var ok=(!v||el.dataset.pri===v)&&(!k||el.dataset.text.indexOf(k)>-1);el.style.display=ok?"":"none"})}q.addEventListener("input",f);p.addEventListener("change",f);</script></body></html>
